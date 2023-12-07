@@ -1,0 +1,25 @@
+{
+  "name": "some_name",
+  "version": "1.0.0",
+  "description": "",
+  "main": "vite.config.js",
+  "scripts": {
+    "--- FRONTENDSCRIPTS": "FRONTENDSCRIPTS ---",
+    "start": "npm run dev",
+    "dev": "vite --open --host",
+    "build": "vite build",
+    "preview": "vite preview --open --host",
+    "predeploy": "npm run build",
+    "deploy": "surge ./dist frontendtesturl.surge.sh",
+    "postdeploy": "start https://frontendtesturl.surge.sh",
+    "--- BACKENDSCRIPTS": "BACKENDSCRIPTS ---",
+    "buildforbackend": "vite build -c ./vite-custom-build.js",
+    "phpserver": "php -S localhost:1234"
+  },
+  "author": "Wouter & Amir",
+  "license": "ISC",
+  "devDependencies": {
+    "sass": "^1.69.5",
+    "vite": "^5.0.6"
+  }
+}
