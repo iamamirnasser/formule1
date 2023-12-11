@@ -1,0 +1,17 @@
+{
+  "id": 18,
+  "name": "Alfa Romeo",
+  "logo": "https://media-4.api-sports.io/formula-1/teams/18.png",
+  "base": "Hinwil, Switzerland",
+  "first_team_entry": 1993,
+  "world_championships": 0,
+  "highest_race_finish": { "position": 1, "number": 1 },
+  "pole_positions": 1,
+  "fastest_laps": 7,
+  "president": "Pascal Picci",
+  "director": "Alessandro Alunni Bravi",
+  "technical_manager": "James Key",
+  "chassis": "C43",
+  "engine": "Ferrari",
+  "tyres": "Pirelli"
+}

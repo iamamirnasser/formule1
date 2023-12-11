@@ -1,0 +1,59 @@
+{
+  "id": 51,
+  "name": "George Russell",
+  "abbr": "RUS",
+  "image": "https://media-4.api-sports.io/formula-1/drivers/51.png",
+  "nationality": "British",
+  "country": { "name": "United Kingdom", "code": "GB" },
+  "birthdate": "1998-02-15",
+  "birthplace": "King's Lynn, England",
+  "number": 63,
+  "grands_prix_entered": 104,
+  "world_championships": 0,
+  "podiums": 11,
+  "highest_race_finish": { "position": 1, "number": 1 },
+  "highest_grid_position": 1,
+  "career_points": "469",
+  "teams": [
+    {
+      "season": 2023,
+      "team": {
+        "id": 5,
+        "name": "Mercedes-AMG Petronas",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/5.png"
+      }
+    },
+    {
+      "season": 2022,
+      "team": {
+        "id": 5,
+        "name": "Mercedes-AMG Petronas",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/5.png"
+      }
+    },
+    {
+      "season": 2021,
+      "team": {
+        "id": 12,
+        "name": "Williams F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/12.png"
+      }
+    },
+    {
+      "season": 2020,
+      "team": {
+        "id": 12,
+        "name": "Williams F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/12.png"
+      }
+    },
+    {
+      "season": 2019,
+      "team": {
+        "id": 12,
+        "name": "Williams F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/12.png"
+      }
+    }
+  ]
+}

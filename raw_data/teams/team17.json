@@ -1,0 +1,17 @@
+{
+  "id": 17,
+  "name": "Aston Martin F1 Team",
+  "logo": "https://media-4.api-sports.io/formula-1/teams/17.png",
+  "base": "Silverstone, United Kingdom",
+  "first_team_entry": 2018,
+  "world_championships": 0,
+  "highest_race_finish": { "position": 1, "number": 1 },
+  "pole_positions": 1,
+  "fastest_laps": 1,
+  "president": "Lawrence Stroll",
+  "director": "Mike Krack",
+  "technical_manager": "Dan Fallows",
+  "chassis": "AMR23",
+  "engine": "Mercedes",
+  "tyres": "Pirelli"
+}

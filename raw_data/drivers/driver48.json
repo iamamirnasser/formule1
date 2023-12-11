@@ -1,0 +1,35 @@
+{
+  "id": 48,
+  "name": "Pedro de la Rosa",
+  "abbr": "DLR",
+  "image": "https://media-4.api-sports.io/formula-1/drivers/48.png",
+  "nationality": "Spanish",
+  "country": { "name": null, "code": "ES" },
+  "birthdate": "1971-02-24",
+  "birthplace": null,
+  "number": 22,
+  "grands_prix_entered": null,
+  "world_championships": 0,
+  "podiums": 1,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": "35",
+  "teams": [
+    {
+      "season": 2012,
+      "team": {
+        "id": 11,
+        "name": "HRT Formula One Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/11.png"
+      }
+    },
+    {
+      "season": 2011,
+      "team": {
+        "id": 8,
+        "name": "Sauber F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/8.png"
+      }
+    }
+  ]
+}

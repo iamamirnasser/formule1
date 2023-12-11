@@ -1,0 +1,18 @@
+{
+  "id": 79,
+  "name": "Roy Nissany",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/79.png",
+  "nationality": "ISR",
+  "country": { "name": null, "code": "IL" },
+  "birthdate": "1994-11-30",
+  "birthplace": "Tel-Aviv, Isra\u00ebl",
+  "number": null,
+  "grands_prix_entered": null,
+  "world_championships": null,
+  "podiums": null,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": null,
+  "teams": []
+}

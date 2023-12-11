@@ -1,0 +1,35 @@
+{
+  "id": 83,
+  "name": "Guanyu Zhou",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/83.png",
+  "nationality": "Chinese",
+  "country": { "name": "China", "code": "CN" },
+  "birthdate": "1999-05-30",
+  "birthplace": "Shanghai, China",
+  "number": 24,
+  "grands_prix_entered": 44,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": 8, "number": 1 },
+  "highest_grid_position": 5,
+  "career_points": "12",
+  "teams": [
+    {
+      "season": 2023,
+      "team": {
+        "id": 18,
+        "name": "Alfa Romeo",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/18.png"
+      }
+    },
+    {
+      "season": 2022,
+      "team": {
+        "id": 18,
+        "name": "Alfa Romeo",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/18.png"
+      }
+    }
+  ]
+}

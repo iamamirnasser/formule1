@@ -1,0 +1,27 @@
+{
+  "id": 76,
+  "name": "Jarno Trulli",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/76.png",
+  "nationality": "Italian",
+  "country": { "name": null, "code": "IT" },
+  "birthdate": "1974-07-13",
+  "birthplace": null,
+  "number": null,
+  "grands_prix_entered": null,
+  "world_championships": 1,
+  "podiums": 11,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": "246",
+  "teams": [
+    {
+      "season": 2011,
+      "team": {
+        "id": 6,
+        "name": "Lotus F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/6.png"
+      }
+    }
+  ]
+}
