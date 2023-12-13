@@ -1,0 +1,27 @@
+{
+  "id": 89,
+  "name": "Liam Lawson",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/89.png",
+  "nationality": "New-Zealander",
+  "country": { "name": "New-Zealand", "code": "NZ" },
+  "birthdate": "2002-02-11",
+  "birthplace": "Hastings, New Zealand",
+  "number": null,
+  "grands_prix_entered": null,
+  "world_championships": null,
+  "podiums": null,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": null,
+  "teams": [
+    {
+      "season": 2023,
+      "team": {
+        "id": 7,
+        "name": "Scuderia AlphaTauri Honda",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/7.png"
+      }
+    }
+  ]
+}

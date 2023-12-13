@@ -1,0 +1,17 @@
+{
+  "id": 14,
+  "name": "Haas F1 Team",
+  "logo": "https://media-4.api-sports.io/formula-1/teams/14.png",
+  "base": "Kannapolis, United States",
+  "first_team_entry": 2016,
+  "world_championships": 0,
+  "highest_race_finish": { "position": 4, "number": 1 },
+  "pole_positions": 1,
+  "fastest_laps": 2,
+  "president": "Gene Haas",
+  "director": "Guenther Steiner",
+  "technical_manager": "Simone Resta",
+  "chassis": "VF-23",
+  "engine": "Ferrari",
+  "tyres": "Pirelli"
+}

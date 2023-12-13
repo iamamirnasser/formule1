@@ -1,0 +1,17 @@
+{
+  "id": 13,
+  "name": "Alpine F1 Team",
+  "logo": "https://media-4.api-sports.io/formula-1/teams/13.png",
+  "base": "Enstone, United Kingdom",
+  "first_team_entry": 1986,
+  "world_championships": 2,
+  "highest_race_finish": { "position": 1, "number": 21 },
+  "pole_positions": 20,
+  "fastest_laps": 15,
+  "president": "Alain Prost, J\u00e9r\u00f4me Stoll ",
+  "director": "Bruno Famin",
+  "technical_manager": "Matt Harman",
+  "chassis": "A523",
+  "engine": "Renault",
+  "tyres": "Pirelli"
+}

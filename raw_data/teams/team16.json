@@ -1,0 +1,17 @@
+{
+  "id": 16,
+  "name": "Manor Racing",
+  "logo": "https://media-4.api-sports.io/formula-1/teams/16.png",
+  "base": null,
+  "first_team_entry": null,
+  "world_championships": null,
+  "highest_race_finish": { "position": null, "number": null },
+  "pole_positions": null,
+  "fastest_laps": null,
+  "president": "Stephen Fitzpatrick",
+  "director": "Thomas Mayer",
+  "technical_manager": "John McQuilliam, Nikolas Tombazis",
+  "chassis": null,
+  "engine": "Mercedes V6 turbo hybride",
+  "tyres": "Pirelli"
+}

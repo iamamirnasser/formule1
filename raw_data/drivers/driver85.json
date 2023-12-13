@@ -1,0 +1,27 @@
+{
+  "id": 85,
+  "name": "Jack Aitken",
+  "abbr": "AIT",
+  "image": "https://media-4.api-sports.io/formula-1/drivers/85.png",
+  "nationality": "British",
+  "country": { "name": "United Kingdom", "code": "GB" },
+  "birthdate": "1995-09-23",
+  "birthplace": "London, England",
+  "number": 89,
+  "grands_prix_entered": null,
+  "world_championships": null,
+  "podiums": null,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": null,
+  "teams": [
+    {
+      "season": 2020,
+      "team": {
+        "id": 12,
+        "name": "Williams F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/12.png"
+      }
+    }
+  ]
+}

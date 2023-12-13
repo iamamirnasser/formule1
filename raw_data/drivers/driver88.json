@@ -1,0 +1,35 @@
+{
+  "id": 88,
+  "name": "Nyck De Vries",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/88.png",
+  "nationality": "Dutch",
+  "country": { "name": "Netherlands", "code": "NL" },
+  "birthdate": "1995-02-06",
+  "birthplace": "Uitwellingerga, Netherlands",
+  "number": 21,
+  "grands_prix_entered": 11,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": 9, "number": 1 },
+  "highest_grid_position": 8,
+  "career_points": "2",
+  "teams": [
+    {
+      "season": 2023,
+      "team": {
+        "id": 7,
+        "name": "Scuderia AlphaTauri Honda",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/7.png"
+      }
+    },
+    {
+      "season": 2022,
+      "team": {
+        "id": 12,
+        "name": "Williams F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/12.png"
+      }
+    }
+  ]
+}

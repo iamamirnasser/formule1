@@ -1,0 +1,35 @@
+{
+  "id": 80,
+  "name": "Mick Schumacher",
+  "abbr": "MSC",
+  "image": "https://media-4.api-sports.io/formula-1/drivers/80.png",
+  "nationality": "German",
+  "country": { "name": "Germany", "code": "DE" },
+  "birthdate": "1999-03-22",
+  "birthplace": "Vufflens-le-Ch\u00e2teau, Switzerland",
+  "number": 47,
+  "grands_prix_entered": 42,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": 6, "number": 1 },
+  "highest_grid_position": 6,
+  "career_points": "12",
+  "teams": [
+    {
+      "season": 2022,
+      "team": {
+        "id": 14,
+        "name": "Haas F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/14.png"
+      }
+    },
+    {
+      "season": 2021,
+      "team": {
+        "id": 14,
+        "name": "Haas F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/14.png"
+      }
+    }
+  ]
+}

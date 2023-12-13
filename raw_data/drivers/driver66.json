@@ -1,0 +1,18 @@
+{
+  "id": 66,
+  "name": "Sean Gelael",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/66.png",
+  "nationality": "Indonesian",
+  "country": { "name": null, "code": "ID" },
+  "birthdate": "1996-11-01",
+  "birthplace": null,
+  "number": null,
+  "grands_prix_entered": null,
+  "world_championships": 0,
+  "podiums": 1,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": null,
+  "teams": []
+}

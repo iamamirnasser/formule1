@@ -1,0 +1,27 @@
+{
+  "id": 97,
+  "name": "Oscar Piastri",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/97.png",
+  "nationality": "Australian",
+  "country": { "name": "Australia", "code": "AU" },
+  "birthdate": "2001-04-06",
+  "birthplace": "Melbourne, Victoria",
+  "number": 81,
+  "grands_prix_entered": 22,
+  "world_championships": 0,
+  "podiums": 2,
+  "highest_race_finish": { "position": 2, "number": 1 },
+  "highest_grid_position": 2,
+  "career_points": "97",
+  "teams": [
+    {
+      "season": 2023,
+      "team": {
+        "id": 2,
+        "name": "McLaren Racing",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/2.png"
+      }
+    }
+  ]
+}

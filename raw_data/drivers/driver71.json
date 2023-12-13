@@ -1,0 +1,27 @@
+{
+  "id": 71,
+  "name": "Giedo van der Garde",
+  "abbr": "VDG",
+  "image": "https://media-4.api-sports.io/formula-1/drivers/71.png",
+  "nationality": "Dutch",
+  "country": { "name": "Netherlands", "code": "NL" },
+  "birthdate": "1985-04-25",
+  "birthplace": null,
+  "number": 21,
+  "grands_prix_entered": null,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": "0",
+  "teams": [
+    {
+      "season": 2013,
+      "team": {
+        "id": 10,
+        "name": "Caterham F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/10.png"
+      }
+    }
+  ]
+}

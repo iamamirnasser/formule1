@@ -1,0 +1,27 @@
+{
+  "id": 81,
+  "name": "Nikita Mazepin",
+  "abbr": "MAZ",
+  "image": "https://media-4.api-sports.io/formula-1/drivers/81.png",
+  "nationality": "Russian",
+  "country": { "name": "Russia", "code": "RU" },
+  "birthdate": "1999-03-02",
+  "birthplace": "Moscow, Russia",
+  "number": 9,
+  "grands_prix_entered": 21,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": 14, "number": 1 },
+  "highest_grid_position": 15,
+  "career_points": "0",
+  "teams": [
+    {
+      "season": 2021,
+      "team": {
+        "id": 14,
+        "name": "Haas F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/14.png"
+      }
+    }
+  ]
+}

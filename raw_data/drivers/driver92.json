@@ -1,0 +1,27 @@
+{
+  "id": 92,
+  "name": "Logan Sargeant",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/92.png",
+  "nationality": "American",
+  "country": { "name": "United States", "code": "US" },
+  "birthdate": "2000-12-31",
+  "birthplace": "Fort Lauderdale, Florida",
+  "number": 2,
+  "grands_prix_entered": 22,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": 10, "number": 1 },
+  "highest_grid_position": 6,
+  "career_points": "1",
+  "teams": [
+    {
+      "season": 2023,
+      "team": {
+        "id": 12,
+        "name": "Williams F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/12.png"
+      }
+    }
+  ]
+}

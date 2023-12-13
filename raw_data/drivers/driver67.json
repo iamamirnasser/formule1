@@ -1,0 +1,18 @@
+{
+  "id": 67,
+  "name": "Artem Markelov",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/67.png",
+  "nationality": "Russian",
+  "country": { "name": null, "code": "RU" },
+  "birthdate": "1994-09-10",
+  "birthplace": null,
+  "number": null,
+  "grands_prix_entered": null,
+  "world_championships": null,
+  "podiums": 14,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": null,
+  "teams": []
+}

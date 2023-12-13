@@ -1,0 +1,35 @@
+{
+  "id": 65,
+  "name": "Jerome d'Ambrosio",
+  "abbr": "DAM",
+  "image": "https://media-4.api-sports.io/formula-1/drivers/65.png",
+  "nationality": "Belgian",
+  "country": { "name": null, "code": "BE" },
+  "birthdate": "1985-12-27",
+  "birthplace": null,
+  "number": 10,
+  "grands_prix_entered": null,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": "0",
+  "teams": [
+    {
+      "season": 2012,
+      "team": {
+        "id": 6,
+        "name": "Lotus F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/6.png"
+      }
+    },
+    {
+      "season": 2011,
+      "team": {
+        "id": 15,
+        "name": "Virgin Racing",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/15.png"
+      }
+    }
+  ]
+}

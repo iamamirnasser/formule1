@@ -1,0 +1,27 @@
+{
+  "id": 86,
+  "name": "Pietro Fittipaldi",
+  "abbr": "FIT",
+  "image": "https://media-4.api-sports.io/formula-1/drivers/86.png",
+  "nationality": "American",
+  "country": { "name": "USA", "code": "US" },
+  "birthdate": "1996-06-25",
+  "birthplace": "Miami, USA",
+  "number": 51,
+  "grands_prix_entered": null,
+  "world_championships": null,
+  "podiums": null,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": null,
+  "teams": [
+    {
+      "season": 2020,
+      "team": {
+        "id": 14,
+        "name": "Haas F1 Team",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/14.png"
+      }
+    }
+  ]
+}

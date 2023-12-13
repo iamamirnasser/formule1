@@ -1,0 +1,27 @@
+{
+  "id": 73,
+  "name": "Jaime Alguersuari",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/73.png",
+  "nationality": "Spanish",
+  "country": { "name": null, "code": "ES" },
+  "birthdate": "1990-03-23",
+  "birthplace": null,
+  "number": null,
+  "grands_prix_entered": null,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": "31",
+  "teams": [
+    {
+      "season": 2011,
+      "team": {
+        "id": 7,
+        "name": "Scuderia AlphaTauri Honda",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/7.png"
+      }
+    }
+  ]
+}

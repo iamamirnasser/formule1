@@ -1,0 +1,27 @@
+{
+  "id": 74,
+  "name": "Sebastien Buemi",
+  "abbr": null,
+  "image": "https://media-4.api-sports.io/formula-1/drivers/74.png",
+  "nationality": "Swiss",
+  "country": { "name": null, "code": "CH" },
+  "birthdate": "1988-10-31",
+  "birthplace": null,
+  "number": null,
+  "grands_prix_entered": null,
+  "world_championships": 0,
+  "podiums": 0,
+  "highest_race_finish": { "position": null, "number": null },
+  "highest_grid_position": null,
+  "career_points": "29",
+  "teams": [
+    {
+      "season": 2011,
+      "team": {
+        "id": 7,
+        "name": "Scuderia AlphaTauri Honda",
+        "logo": "https://media-4.api-sports.io/formula-1/teams/7.png"
+      }
+    }
+  ]
+}

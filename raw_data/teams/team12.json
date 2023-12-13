@@ -1,0 +1,17 @@
+{
+  "id": 12,
+  "name": "Williams F1 Team",
+  "logo": "https://media-4.api-sports.io/formula-1/teams/12.png",
+  "base": "Grove, United Kingdom",
+  "first_team_entry": 1978,
+  "world_championships": 9,
+  "highest_race_finish": { "position": 1, "number": 114 },
+  "pole_positions": 128,
+  "fastest_laps": 133,
+  "president": "Claire Williams",
+  "director": "James Vowles",
+  "technical_manager": "Pat Fry",
+  "chassis": "FW45",
+  "engine": "Mercedes",
+  "tyres": "Pirelli"
+}
