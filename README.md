@@ -6,6 +6,15 @@ Het eerste groepswerk
 
 - pull repo
 - npm i
+
+#### Front-end
+
+- npm start
 - npm run build
+- npm run deploy
+
+#### Back-end
+
+- npm run buildforbackend
 
 Wouter & Amir
