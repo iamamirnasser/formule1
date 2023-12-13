@@ -1,6 +1,8 @@
-# Groepswerk1
+# syntra_gw_1
 
-## Local development
+Het eerste groepswerk
+
+## Local Development
 
 - pull repo
 - npm i

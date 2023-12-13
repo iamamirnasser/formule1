@@ -15,7 +15,7 @@ require('includes/db.inc.php');
 </head>
 
 <body>
-    <h1>public webpage</h1>
+
 </body>
 
 </html>
