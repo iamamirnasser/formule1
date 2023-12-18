@@ -1,9 +1,4 @@
 <?php
-
-// INFO
-// ----------------------------
-define("SITE_NAME", "XXXX");
-
 // DATABASE INFO
 // ----------------------------
 define("DB_HOST", "XXXX");
