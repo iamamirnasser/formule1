@@ -24,9 +24,18 @@ $drivers = getdrivers();
 <body>
     <header>
         <h1>formule 1</h1>
-        <button class="btn login">Login</button>
-        <button class="btn register">Register</button>
+        <a href="login.php" class="btn login">Login</a>
+        <a href="register.php" class="btn register">Register</a>
     </header>
+    <div class="navbar">
+        <ul>
+            <li><a href="index.php">Drivers</a></li>
+            <li><a href="index.php?sort=#">Sort Drivers</a></li>
+            <li><a href="index.php?filter=#">Filter Drivers</a></li>
+            <li><a href="teams.php">Teams</a></li>
+        </ul>
+
+    </div>
     <main>
         <?php foreach ($drivers as $driver): ?>
             <div class="driver">
