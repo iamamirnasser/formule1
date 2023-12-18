@@ -24,6 +24,8 @@ $drivers = getdrivers();
 <body>
     <header>
         <h1>formule 1</h1>
+        <button class="btn login">Login</button>
+        <button class="btn register">Register</button>
     </header>
     <main>
         <?php foreach ($drivers as $driver): ?>
