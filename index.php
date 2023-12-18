@@ -19,7 +19,7 @@ $drivers = getdrivers();
 
 <body>
     <header>
-        <h1>formula 1</h1>
+        <h1>formule 1</h1>
     </header>
     <main>
         <?php foreach ($drivers as $driver): ?>
