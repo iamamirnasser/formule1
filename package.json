@@ -16,8 +16,10 @@
     "buildforbackend": "vite build -c ./vite-custom-build.mjs",
     "phpserver": "php -S localhost:8889"
   },
-  "author": "David Verhulst",
-  "license": "ISC",
+  "contributors": [
+    "Wouter Bastaens",
+    "Amir Nassereslami"
+  ],
   "devDependencies": {
     "sass": "^1.69.5",
     "vite": "^5.0.6"

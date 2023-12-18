@@ -1,6 +1,9 @@
 <?php
 require('ENV.php');
 require('includes/db.inc.php');
+
+$drivers = getdrivers();
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,7 +18,31 @@ require('includes/db.inc.php');
 </head>
 
 <body>
+    <header>
+        <h1>formule 1</h1>
+    </header>
+    <main>
+        <?php foreach ($drivers as $driver): ?>
+            <div class="driver">
+                <p class="name firstname">
+                    <?= $driver->firstName ?>
+                </p>
+                <p class="name lastname">
+                    <?= $driver->lastName ?>
+                </p>
 
+                <p class="team">
+                    <?= $driver->team ?>
+                </p>
+                <div>
+                    <p class="number">
+                        <?= $driver->number ?>
+                    </p>
+                    <img src="<?= $driver->image ?>" alt="picture of <?= $driver->firstName . " " . $driver->lastName ?>" />
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </main>
 </body>
 
 </html>

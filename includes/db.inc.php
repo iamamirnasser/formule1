@@ -11,3 +11,22 @@ function connectToDB()
 
   return $db;
 }
+
+function getdrivers(): array
+{
+  $sql = "SELECT first_name as firstName, last_name as lastName, number, image, teams.name as team
+  FROM drivers
+  INNER JOIN seasons ON seasons.driver_id = drivers.id
+  INNER JOIN teams ON seasons.team_id = teams.id
+  INNER JOIN rankings ON rankings.driver_id = drivers.id
+  WHERE seasons.year = 2023 AND rankings.season = 2023
+  ORDER BY position";
+
+
+  $stmt = connectToDB()->prepare($sql);
+  $stmt->execute();
+
+  $user = $stmt->fetchall(PDO::FETCH_OBJ);
+
+  return $user;
+}
