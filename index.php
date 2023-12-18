@@ -4,6 +4,10 @@ require('includes/db.inc.php');
 
 $drivers = getdrivers();
 
+// echo "<pre>";
+// print_r($drivers);
+// echo "</pre>";
+
 ?>
 <!DOCTYPE html>
 <html lang="en">

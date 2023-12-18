@@ -43,7 +43,7 @@ main {
   display: grid;
   grid-template-columns: auto auto auto;
   justify-content: space-evenly;
-  gap: 3rem;
+  gap: 4rem;
   width: 100%;
   max-width: 1200px;
   margin: auto;
@@ -75,7 +75,6 @@ main {
       align-items: flex-end;
       p {
         display: block;
-
         font-family: "Formula1-Bold", sans-serif;
         font-size: 6rem;
       }
@@ -90,5 +89,11 @@ main {
 @media (max-width: 800px) {
   main {
     grid-template-columns: auto auto;
+  }
+
+  div.driver {
+    p.number {
+      font-size: 4.7rem;
+    }
   }
 }

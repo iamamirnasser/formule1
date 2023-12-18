@@ -26,7 +26,7 @@ function getdrivers(): array
   $stmt = connectToDB()->prepare($sql);
   $stmt->execute();
 
-  $user = $stmt->fetchall(PDO::FETCH_OBJ);
+  $driver = $stmt->fetchall(PDO::FETCH_OBJ);
 
-  return $user;
+  return $driver;
 }
