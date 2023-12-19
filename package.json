@@ -14,7 +14,9 @@
     "postdeploy": "start https://yourfrontenddomain.surge.sh",
     "--- BACKENDSCRIPTS": "BACKENDSCRIPTS ---",
     "buildforbackend": "vite build -c ./vite-custom-build.mjs",
-    "phpserver": "php -S localhost:8889"
+    "phpserver": "php -S localhost:8889",
+    "--- DEPLOYSCRIPTS": "DEPLOYSCRIPTS ---",
+    "buildforftp": "vite build -c ./vite-custom-deploy.mjs"
   },
   "contributors": [
     "Wouter Bastaens",
