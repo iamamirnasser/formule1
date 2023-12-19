@@ -8,6 +8,7 @@ if (!isset($_SESSION['uid'])) {
 
 require('ENV.php');
 require('includes/db.inc.php');
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -25,7 +26,6 @@ require('includes/db.inc.php');
     <p>Welcome,
         <?= $_SESSION['username']; ?>
     </p>
-
     <h1>private admin webpage</h1>
 
 </body>

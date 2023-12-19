@@ -16,7 +16,7 @@ $drivers = getdrivers();
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>public webpage</title>
+    <title>Formule 1 Drivers</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <?php include("includes/cs.inc.php"); ?>
 </head>
@@ -58,6 +58,12 @@ $drivers = getdrivers();
             </div>
         <?php endforeach; ?>
     </main>
+    <footer>
+
+            <img src="/images/f1-logos_black.png" alt="f1 logo">
+            <p>© <?= date('Y')?> Formula One World Championship Limited</p>
+
+    </footer>
 </body>
 
 </html>
