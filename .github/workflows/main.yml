@@ -5,22 +5,22 @@ jobs:
     name: 🎉 Deploy
     runs-on: ubuntu-latest
     steps:
-    - name: 🚚 Get latest code
-      uses: actions/checkout@v3
+      - name: 🚚 Get latest code
+        uses: actions/checkout@v3
 
-    - name: Use Node.js 20
-      uses: actions/setup-node@v2
-      with:
-        node-version: '20'
-      
-    - name: 🔨 Build Project
-      run: |
-        npm install
-        npm run build
-    
-    - name: 📂 Sync files
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-      with:
-        server: ftp.s12syntradeveloperbe.webhosting.be
-        username: groepswerk1f1@s12syntradeveloperbe
-        password: ${{ secrets.ftp_password }}
+      - name: Use Node.js 20
+        uses: actions/setup-node@v2
+        with:
+          node-version: "20"
+
+      - name: 🔨 Build Project
+        run: |
+          npm install
+          npm run buildforftp
+
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ftp.s12syntradeveloperbe.webhosting.be
+          username: groepswerk1f1@s12syntradeveloperbe
+          password: ${{ secrets.ftp_password }}
