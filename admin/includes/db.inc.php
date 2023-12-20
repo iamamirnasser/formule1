@@ -33,3 +33,15 @@ function isValidLogin(string $user, string $pass): bool|object
 
   return $user;
 }
+
+function getDrivers()
+{
+  $sql = "SELECT id, first_name, last_name, abbr, number
+      FROM drivers";
+
+  $stmt = connectToDB()->prepare($sql);
+  $stmt->execute([]);
+
+  $drivers = $stmt->fetchAll(PDO::FETCH_OBJ);
+  return $drivers;
+}
