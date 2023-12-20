@@ -1,8 +1,6 @@
 <?php
 session_start();
 
-$drivers = getdrivers();
-
 if (!isset($_SESSION['uid'])) {
     header("Location: login.php");
     exit;
@@ -25,6 +23,7 @@ $drivers = getDrivers();
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
     <title>private admin webpage</title>
     <?php include("includes/cs.inc.php"); ?>
 </head>
@@ -38,7 +37,7 @@ $drivers = getDrivers();
 
     <h1>Formule 1</h1>
 
-    <table class="table">
+    <table class="table table-striped">
         <thead>
             <tr>
                 <th scope="col">id</th>
@@ -46,6 +45,14 @@ $drivers = getDrivers();
                 <th scope="col">Last Name</th>
                 <th scope="col">abbr</th>
                 <th scope="col">number</th>
+                <th scope="col">nationality</th>
+                <th scope="col">country</th>
+                <th scope="col">birthdate</th>
+                <th scope="col">birthplace</th>
+                <th scope="col">grands prix entered</th>
+                <th scope="col">world championships</th>
+                <th scope="col">podiums</th>
+                <th scope="col">career points</th>
             </tr>
         </thead>
         <tbody>
@@ -66,6 +73,30 @@ $drivers = getDrivers();
                     </td>
                     <td>
                         <?= $driver->number ?>
+                    </td>
+                    <td>
+                        <?= $driver->nationality ?>
+                    </td>
+                    <td>
+                        <?= $driver->country ?>
+                    </td>
+                    <td>
+                        <?= $driver->birthdate ?>
+                    </td>
+                    <td>
+                        <?= $driver->birthplace ?>
+                    </td>
+                    <td>
+                        <?= $driver->grands_prix_entered ?>
+                    </td>
+                    <td>
+                        <?= $driver->world_championships ?>
+                    </td>
+                    <td>
+                        <?= $driver->podiums ?>
+                    </td>
+                    <td>
+                        <?= $driver->career_points ?>
                     </td>
 
                 </tr>
