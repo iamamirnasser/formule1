@@ -11,6 +11,12 @@ if (!isset($_SESSION['uid'])) {
 require('ENV.php');
 require('includes/db.inc.php');
 
+$drivers = getDrivers();
+
+// echo "<pre>";
+// print_r($drivers);
+// echo "</pre>";
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,37 +34,45 @@ require('includes/db.inc.php');
     <p>Welcome,
         <?= $_SESSION['username']; ?>
     </p>
-    <h1>private admin webpage</h1>
+
+
+    <h1>Formule 1</h1>
+
     <table class="table">
-  <thead>
-    <tr>
-      <th scope="col">#</th>
-      <th scope="col">First</th>
-      <th scope="col">Last</th>
-      <th scope="col">Handle</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>@mdo</td>
-    </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>Jacob</td>
-      <td>Thornton</td>
-      <td>@fat</td>
-    </tr>
-    <tr>
-      <th scope="row">3</th>
-      <td>Larry</td>
-      <td>the Bird</td>
-      <td>@twitter</td>
-    </tr>
-  </tbody>
-</table>
+        <thead>
+            <tr>
+                <th scope="col">id</th>
+                <th scope="col">First Name</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">abbr</th>
+                <th scope="col">number</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($drivers as $driver): ?>
+                <tr>
+                    <th scope="row">
+                        <?= $driver->id ?>
+                    </th>
+
+                    <td>
+                        <?= $driver->first_name ?>
+                    </td>
+                    <td>
+                        <?= $driver->last_name ?>
+                    </td>
+                    <td>
+                        <?= $driver->abbr ?>
+                    </td>
+                    <td>
+                        <?= $driver->number ?>
+                    </td>
+
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+
 
 </body>
 
