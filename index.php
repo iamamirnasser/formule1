@@ -24,8 +24,8 @@ $drivers = getdrivers();
 <body>
     <header>
         <h1>formule 1</h1>
-        <a href="login.php" class="btn login">Login</a>
-        <a href="register.php" class="btn register">Register</a>
+        <a href="admin/login.php" class="btn login">Login</a>
+        <a href="admin/register.php" class="btn register">Register</a>
     </header>
     <div class="navbar">
         <ul>
