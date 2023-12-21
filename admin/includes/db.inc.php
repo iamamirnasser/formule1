@@ -36,8 +36,9 @@ function isValidLogin(string $user, string $pass): bool|object
 
 function getDrivers()
 {
-  $sql = "SELECT id, first_name, last_name, abbr, number, nationality, country, birthdate, birthplace, grands_prix_entered, world_championships, podiums, career_points
-      FROM drivers";
+  $sql = "SELECT id, CONCAT(first_name,' ',last_name) as name, abbr, number, nationality, country, birthdate, birthplace, grands_prix_entered, world_championships, podiums, career_points
+      FROM drivers
+      where status = 1";
 
   $stmt = connectToDB()->prepare($sql);
   $stmt->execute([]);

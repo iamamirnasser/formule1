@@ -29,30 +29,48 @@ $drivers = getDrivers();
 </head>
 
 <body>
-    <p><a href="logout.php">Log out</a></p>
-    <p>Welcome,
-        <?= $_SESSION['username']; ?>
-    </p>
+    <div class="container">
+        <header
+            class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
+            <a href="#"
+                class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+                <span class="fs-4">Formule 1</span>
+            </a>
 
+            <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+                <li><a href="#" class="nav-link px-2 link-secondary">Drivers</a></li>
+                <li><a href="#" class="nav-link px-2">Teams</a></li>
+                <li><a href="#" class="nav-link px-2">Seasons</a></li>
+                <li><a href="#" class="nav-link px-2">Raking</a></li>
+            </ul>
 
-    <h1>Formule 1</h1>
+            <div class="col-md-3 text-end">
+                <p class>Welcome,
+                    <?= $_SESSION['username']; ?>
+                </p>
+                <a href="logout.php">
+                    <button type="button" class="btn btn-primary">Log out</button>
+                </a>
+            </div>
+        </header>
+    </div>
+
 
     <table class="table table-striped">
         <thead>
             <tr>
                 <th scope="col">id</th>
-                <th scope="col">FirstName</th>
-                <th scope="col">LastName</th>
-                <th scope="col">abbr</th>
-                <th scope="col">number</th>
-                <th scope="col">nationality</th>
-                <th scope="col">country</th>
-                <th scope="col">birthdate</th>
-                <th scope="col">birthplace</th>
-                <th scope="col">grands prix entered</th>
-                <th scope="col">world championships</th>
-                <th scope="col">podiums</th>
-                <th scope="col">career points</th>
+                <th scope="col">Name</th>
+                <th scope="col">Abbr</th>
+                <th scope="col">Number</th>
+                <th scope="col">Nationality</th>
+                <th scope="col">Country</th>
+                <th scope="col">Birthdate</th>
+                <th scope="col">Birthplace</th>
+                <th scope="col">GP entered</th>
+                <th scope="col">Championships</th>
+                <th scope="col">Podiums</th>
+                <th scope="col">Career points</th>
                 <th scope="col"></th>
                 <th scope="col"></th>
             </tr>
@@ -65,10 +83,7 @@ $drivers = getDrivers();
                     </th>
 
                     <td>
-                        <?= $driver->first_name ?>
-                    </td>
-                    <td>
-                        <?= $driver->last_name ?>
+                        <?= $driver->name ?>
                     </td>
                     <td>
                         <?= $driver->abbr ?>
@@ -101,18 +116,26 @@ $drivers = getDrivers();
                         <?= $driver->career_points ?>
                     </td>
                     <td>
-                    <a type="button" class="btn btn-outline-danger">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
-                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"></path>
-                        <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"></path>
-                        </svg>
-                    </a>
+                        <a type="button" class="btn btn-outline-danger">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-trash" viewBox="0 0 16 16">
+                                <path
+                                    d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z">
+                                </path>
+                                <path
+                                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z">
+                                </path>
+                            </svg>
+                        </a>
                     </td>
                     <td>
                         <a type="button" class="btn btn-outline-primary">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pen" viewBox="0 0 16 16">
-                        <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708l-1.585-1.585z"></path>
-                        </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-pen" viewBox="0 0 16 16">
+                                <path
+                                    d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708l-1.585-1.585z">
+                                </path>
+                            </svg>
                         </a>
                     </td>
                 </tr>
