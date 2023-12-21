@@ -28,7 +28,7 @@ $drivers = getDrivers();
     <?php include("includes/cs.inc.php"); ?>
 </head>
 
-<body>
+<body style="padding-inline: 80px">
     <p><a href="logout.php">Log out</a></p>
     <p>Welcome,
         <?= $_SESSION['username']; ?>
@@ -41,8 +41,8 @@ $drivers = getDrivers();
         <thead>
             <tr>
                 <th scope="col">id</th>
-                <th scope="col">First Name</th>
-                <th scope="col">Last Name</th>
+                <th scope="col">FirstName</th>
+                <th scope="col">LastName</th>
                 <th scope="col">abbr</th>
                 <th scope="col">number</th>
                 <th scope="col">nationality</th>
@@ -53,6 +53,8 @@ $drivers = getDrivers();
                 <th scope="col">world championships</th>
                 <th scope="col">podiums</th>
                 <th scope="col">career points</th>
+                <th scope="col"></th>
+                <th scope="col"></th>
             </tr>
         </thead>
         <tbody>
@@ -97,6 +99,12 @@ $drivers = getDrivers();
                     </td>
                     <td>
                         <?= $driver->career_points ?>
+                    </td>
+                    <td>
+                        <a href="#">Edit</a>
+                    </td>
+                    <td>
+                        <a href="#">Delete</a>
                     </td>
 
                 </tr>
