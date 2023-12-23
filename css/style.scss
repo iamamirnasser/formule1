@@ -128,9 +128,9 @@ main {
   padding: 3rem;
   background-color: white;
   display: grid;
-  grid-template-columns: auto auto auto;
+  grid-template-columns: 1fr 1fr 1fr;
   justify-content: space-evenly;
-  gap: 4rem;
+  gap: 2rem;
   width: 100%;
   max-width: 1200px;
   margin: auto;
@@ -141,6 +141,8 @@ main {
     border-top-right-radius: 25px;
     font-family: "Formula1-Regular", sans-serif;
     max-width: 325px;
+    width: 100%;
+    margin: auto;
     p.firstname {
       font-size: 1.8rem;
     }
@@ -161,7 +163,6 @@ main {
       justify-content: space-between;
       align-items: flex-end;
       p {
-        display: block;
         font-family: "Formula1-Bold", sans-serif;
         font-size: 6rem;
       }
@@ -172,15 +173,39 @@ main {
     }
   }
 }
+@media (max-width: 1200px) {
+  main {
+    div.driver {
+      p.number {
+        font-size: 5rem;
+      }
+      p.team {
+        font-size: 1.3rem;
+      }
+    }
+  }
+}
 
 @media (max-width: 800px) {
   main {
-    grid-template-columns: auto auto;
+    grid-template-columns: 1fr 1fr;
+    div.driver {
+      p.team {
+        font-size: 1.1rem;
+      }
+    }
   }
-
-  div.driver {
-    p.number {
-      font-size: 4.7rem;
+}
+@media (max-width: 450px) {
+  main {
+    grid-template-columns: 1fr;
+    div.driver {
+      p.number {
+        font-size: 6rem;
+      }
+      p.team {
+        font-size: 1.4rem;
+      }
     }
   }
 }
