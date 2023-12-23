@@ -28,12 +28,26 @@ $drivers = getdrivers();
         <a href="admin/register.php" class="btn register">Register</a>
     </header>
     <div class="navbar">
-        <ul>
-            <li><a href="index.php">Drivers</a></li>
-            <li><a href="index.php?sort=#">Sort Drivers</a></li>
-            <li><a href="index.php?filter=#">Filter Drivers</a></li>
-            <li><a href="teams.php">Teams</a></li>
-        </ul>
+
+        <div>Season: All
+            <ul>
+                <li>All</li>
+                <li>2023</li>
+                <li>2022</li>
+                <li>2020</li>
+                <li>2019</li>
+            </ul>
+        </div>
+
+        <div>Sort by: Career points
+            <ul>
+                <li>Name</li>
+                <li>Career points</li>
+                <li>podiums</li>
+                <li>Championships</li>
+                <li>GP entered</li>
+            </ul>
+        </div>
 
     </div>
     <main>
@@ -60,8 +74,10 @@ $drivers = getdrivers();
     </main>
     <footer>
 
-            <img src="/images/f1-logos_black.png" alt="f1 logo">
-            <p>© <?= date('Y')?> Formula One World Championship Limited</p>
+        <img src="/images/f1-logos_black.png" alt="f1 logo">
+        <p>©
+            <?= date('Y') ?> Formula One World Championship Limited
+        </p>
 
     </footer>
 </body>
