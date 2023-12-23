@@ -2,13 +2,32 @@
 require('ENV.php');
 require('includes/db.inc.php');
 
-$season = "All";
-$validSeasons = [2023, 2022, 2021, 2020, 2019];
+// All the seasons we allow to filter on
+$validSeasons = ["All", 2023, 2022, 2021, 2020, 2019];
+// default is all seasons
+$season = $validSeasons[0];
+// if a season is given check if it's in the allowed list and set the season to the selected one
 if (isset($_GET["season"]) && in_array($_GET["season"], $validSeasons)) {
     $season = $_GET["season"];
 }
 
-$drivers = getdrivers($season);
+// All the order option we allow and their column name in the database
+$validSorts = [
+    "Points" => "rankings.points",
+    "Last Name" => "last_name",
+    "First Name" => "first_name",
+    "Podiums" => "podiums",
+    "Championships" => "drivers.world_championships",
+    "GP entered" => "grands_prix_entered"];
+// default is career points or season points
+$sort = $validSorts["Points"];
+// if a sort option is given check if it's in the allowed list and set sort to the selected one
+if (isset($_GET["sort"]) && array_key_exists($_GET["sort"], $validSorts)) {
+    $sort = $validSorts[$_GET["sort"]];
+}
+
+// get drivers with selected filter and order from database
+$drivers = getdrivers($season, $sort);
 
 ?>
 <!DOCTYPE html>
@@ -34,22 +53,25 @@ $drivers = getdrivers($season);
         <div>Season:
             <?= $season ?>
             <ul>
-                <li><a href="index.php?season=All">All</a></li>
                 <?php foreach ($validSeasons as $validSeason): ?>
-                    <li><a href="index.php?season=<?= $validSeason ?>">
+                    <li><a
+                            href="index.php?<?= isset($_GET["sort"]) ? 'sort=' . $_GET["sort"] . '&' : '' ?>season=<?= $validSeason ?>">
                             <?= $validSeason ?>
                         </a></li>
                 <?php endforeach; ?>
             </ul>
         </div>
 
-        <div>Sort by: points
+        <div>Sort by:
+            <?= array_search($sort, $validSorts) ?>
             <ul>
-                <li><a href="">Name</a></li>
-                <li><a href="">Points</a> </li>
-                <li><a href="">Podiums</a></li>
-                <li><a href="">Championships</a></li>
-                <li><a href="">GP entered</a></li>
+                <?php foreach ($validSorts as $validSort => $key): ?>
+                    <li><a
+                            href="index.php?<?= isset($_GET["season"]) ? 'season=' . $_GET["season"] . '&' : '' ?>sort=<?= $validSort ?>">
+                            <?= $validSort ?>
+                        </a></li>
+                <?php endforeach; ?>
+
             </ul>
         </div>
 
