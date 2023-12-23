@@ -2,11 +2,13 @@
 require('ENV.php');
 require('includes/db.inc.php');
 
-$drivers = getdrivers();
+$season = "All";
+$validSeasons = [2023, 2022, 2021, 2020, 2019];
+if (isset($_GET["season"]) && in_array($_GET["season"], $validSeasons)) {
+    $season = $_GET["season"];
+}
 
-// echo "<pre>";
-// print_r($drivers);
-// echo "</pre>";
+$drivers = getdrivers($season);
 
 ?>
 <!DOCTYPE html>
@@ -29,23 +31,25 @@ $drivers = getdrivers();
     </header>
     <div class="navbar">
 
-        <div>Season: All
+        <div>Season:
+            <?= $season ?>
             <ul>
-                <li>All</li>
-                <li>2023</li>
-                <li>2022</li>
-                <li>2020</li>
-                <li>2019</li>
+                <li><a href="index.php?season=All">All</a></li>
+                <?php foreach ($validSeasons as $validSeason): ?>
+                    <li><a href="index.php?season=<?= $validSeason ?>">
+                            <?= $validSeason ?>
+                        </a></li>
+                <?php endforeach; ?>
             </ul>
         </div>
 
-        <div>Sort by: Career points
+        <div>Sort by: points
             <ul>
-                <li>Name</li>
-                <li>Career points</li>
-                <li>podiums</li>
-                <li>Championships</li>
-                <li>GP entered</li>
+                <li><a href="">Name</a></li>
+                <li><a href="">Points</a> </li>
+                <li><a href="">Podiums</a></li>
+                <li><a href="">Championships</a></li>
+                <li><a href="">GP entered</a></li>
             </ul>
         </div>
 

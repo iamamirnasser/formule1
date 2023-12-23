@@ -12,15 +12,28 @@ function connectToDB()
   return $db;
 }
 
-function getdrivers(): array
+function getdrivers($season): array
 {
-  $sql = "SELECT first_name as firstName, last_name as lastName, number, image, teams.name as team
+  if ($season != "All") {
+    $sql = "SELECT first_name as firstName,  last_name as lastName, number, image, teams.name as team
   FROM drivers
   INNER JOIN seasons ON seasons.driver_id = drivers.id
   INNER JOIN teams ON seasons.team_id = teams.id
   INNER JOIN rankings ON rankings.driver_id = drivers.id
-  WHERE seasons.year = 2023 AND rankings.season = 2023
-  ORDER BY position";
+  where status = 1
+  AND seasons.year = $season
+  AND rankings.season = $season
+  GROUP BY drivers.id
+  ORDER BY rankings.points DESC";
+  } else {
+    $sql = "SELECT first_name as firstName,  last_name as lastName, number, image, teams.name as team
+  FROM drivers
+  INNER JOIN seasons ON seasons.driver_id = drivers.id
+  INNER JOIN teams ON seasons.team_id = teams.id
+  where status = 1
+  GROUP BY drivers.id
+  ORDER BY drivers.career_points DESC";
+  }
 
 
   $stmt = connectToDB()->prepare($sql);
