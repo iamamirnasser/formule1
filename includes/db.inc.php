@@ -25,7 +25,7 @@ function getdrivers($season, $sort): array
   }
   // if no season is selected we return all drivers with their latest team
   if ($season != "All") {
-    $sql = "SELECT first_name as firstName,  last_name as lastName, number, image, teams.name as team, teams.color as teamColor, $sort as filter
+    $sql = "SELECT drivers.id, first_name as firstName,  last_name as lastName, number, image, teams.name as team, teams.color as teamColor, $sort as filter
   FROM drivers
   INNER JOIN seasons ON seasons.driver_id = drivers.id
   INNER JOIN teams ON seasons.team_id = teams.id
@@ -38,7 +38,7 @@ function getdrivers($season, $sort): array
   }
   // if a season is selected we return all drivers with their team of the selected season
   else {
-    $sql = "SELECT first_name as firstName,  last_name as lastName, number, image, teams.name as team, teams.color as teamColor, $sort as filter
+    $sql = "SELECT drivers.id ,first_name as firstName,  last_name as lastName, number, image, teams.name as team, teams.color as teamColor, $sort as filter
   FROM drivers
   INNER JOIN seasons ON seasons.driver_id = drivers.id
   INNER JOIN teams ON seasons.team_id = teams.id

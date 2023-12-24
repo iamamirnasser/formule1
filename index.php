@@ -36,6 +36,10 @@ $sortsAbbr = [
 // get drivers with selected filter and order from database
 $drivers = getdrivers($season, $sort);
 
+// echo "<pre>";
+// print_r($drivers);
+// echo "</pre>";
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -51,7 +55,7 @@ $drivers = getdrivers($season, $sort);
 
 <body>
     <header>
-        <h1>formule 1</h1>
+        <a class="logo" href="index.php">formule 1</a>
         <a href="admin/login.php" class="btn login">Login</a>
         <!-- <a href="admin/register.php" class="btn register">Register</a> -->
     </header>
@@ -85,35 +89,37 @@ $drivers = getdrivers($season, $sort);
     </div>
     <main>
         <?php foreach ($drivers as $driver): ?>
-            <div class="driver">
-                <p class="name firstname">
-                    <?= $driver->firstName ?>
-                </p>
-                <p class="name lastname">
-                    <?= $driver->lastName ?>
-                </p>
-
-                <p class="team">
-                    <?= $driver->team ?>
-                </p>
-                <div>
-
-                    <p class="number" style="color: <?= $driver->teamColor ?>">
-                        <?= $driver->number ?>
+            <a href="driverDetail.php?id=<?= $driver->id?>">
+                <div class="driver">
+                    <p class="name firstname">
+                        <?= $driver->firstName ?>
                     </p>
-                    <?php if ($sort != "first_name" && $sort != "last_name"): ?>
-                        <div class="points">
-                            <p>
-                                <?= array_search($sort, $sortsAbbr) ?>
-                            </p>
-                            <p>
-                                <?= $driver->filter ?>
-                            </p>
-                        </div>
-                    <?php endif; ?>
-                    <img src="<?= $driver->image ?>" alt="picture of <?= $driver->firstName . " " . $driver->lastName ?>" />
+                    <p class="name lastname">
+                        <?= $driver->lastName ?>
+                    </p>
+
+                    <p class="team">
+                        <?= $driver->team ?>
+                    </p>
+                    <div>
+
+                        <p class="number" style="color: <?= $driver->teamColor ?>">
+                            <?= $driver->number ?>
+                        </p>
+                        <?php if ($sort != "first_name" && $sort != "last_name"): ?>
+                            <div class="points">
+                                <p>
+                                    <?= array_search($sort, $sortsAbbr) ?>
+                                </p>
+                                <p>
+                                    <?= $driver->filter ?>
+                                </p>
+                            </div>
+                        <?php endif; ?>
+                        <img src="<?= $driver->image ?>" alt="picture of <?= $driver->firstName . " " . $driver->lastName ?>" />
+                    </div>
                 </div>
-            </div>
+            </a>
         <?php endforeach; ?>
     </main>
     <footer>

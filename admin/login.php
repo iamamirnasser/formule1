@@ -55,7 +55,8 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
                 <label for="password" class="form-label">Password</label>
                 <input type="password" class="form-control" id="password" name="password" value="">
             </div>
-            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="submit" class="btn btn-primary">Login</button>
+            <a href="index.php" class="btn btn-outline-primary">Back</a>
         </form>
     </div>
 </body>
