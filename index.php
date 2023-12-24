@@ -46,11 +46,11 @@ $drivers = getdrivers($season, $sort);
     <header>
         <h1>formule 1</h1>
         <a href="admin/login.php" class="btn login">Login</a>
-        <a href="admin/register.php" class="btn register">Register</a>
+        <!-- <a href="admin/register.php" class="btn register">Register</a> -->
     </header>
     <div class="navbar">
 
-        <div>Season:
+        <div class="season">Season:
             <?= $season ?>
             <ul>
                 <?php foreach ($validSeasons as $validSeason): ?>
@@ -62,7 +62,7 @@ $drivers = getdrivers($season, $sort);
             </ul>
         </div>
 
-        <div>Sort by:
+        <div class="sort">Sort by:
             <?= array_search($sort, $validSorts) ?>
             <ul>
                 <?php foreach ($validSorts as $validSort => $key): ?>

@@ -81,6 +81,14 @@ header {
       background-color: rgb(40, 40, 40);
     }
   }
+  @media (max-width: 450px) {
+    h1 {
+      font-size: 3.25rem;
+    }
+    .btn {
+      padding: 0.75rem 2rem;
+    }
+  }
 }
 
 // FILTER SECTION //
@@ -144,6 +152,56 @@ header {
       font-family: icons;
       content: "\e800";
       margin-left: 1rem;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .navbar {
+    gap: 0;
+    padding: 3rem 1rem;
+    div {
+      padding: 0.6rem 1rem;
+      font-size: 1.45rem;
+      &:hover {
+        padding: 0.6rem 1rem;
+        margin: 0 1rem;
+      }
+    }
+  }
+}
+@media (max-width: 450px) {
+  .navbar {
+    flex-direction: column;
+    padding: 2rem 2rem 1rem 2rem;
+    div {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1.6rem;
+      ul {
+        margin-top: 0.5rem;
+        top: 0;
+        position: relative;
+
+        li {
+          a {
+            text-align: center;
+            border: 1px solid black;
+            background-color: rgb(40, 40, 40);
+          }
+        }
+      }
+      &:hover {
+        margin-bottom: 2rem;
+        color: white;
+        border-color: white;
+        ul {
+          display: none;
+        }
+      }
+      ul.mobile {
+        display: block;
+      }
     }
   }
 }
