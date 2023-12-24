@@ -96,7 +96,7 @@ header {
   background-color: black;
   width: 100%;
   padding: 3rem;
-  margin-bottom: 2rem;
+
   display: flex;
   justify-content: center;
   align-items: center;
@@ -208,7 +208,7 @@ header {
 
 // MAIN SECTION //
 main {
-  padding: 3rem;
+  padding: 5rem 3rem;
   background-color: white;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -256,7 +256,7 @@ main {
     }
   }
 }
-@media (max-width: 1200px) {
+@media (max-width: 1000px) {
   main {
     div.driver {
       p.number {
@@ -271,23 +271,32 @@ main {
 
 @media (max-width: 800px) {
   main {
+    padding: 4rem 2rem;
     grid-template-columns: 1fr 1fr;
     div.driver {
       p.team {
-        font-size: 1.1rem;
+        font-size: 1.2rem;
       }
     }
   }
 }
 @media (max-width: 450px) {
   main {
-    grid-template-columns: 1fr;
+    padding: 3rem 1rem;
+    gap: 1rem;
     div.driver {
+      border-width: 2px;
+      p.firstname {
+        font-size: 1.4rem;
+      }
+      p.lastname {
+        font-size: 1.8rem;
+      }
       p.number {
-        font-size: 6rem;
+        font-size: 3rem;
       }
       p.team {
-        font-size: 1.4rem;
+        font-size: 0.85rem;
       }
     }
   }
