@@ -90,7 +90,7 @@ $drivers = getdrivers($season, $sort);
                     <?= $driver->team ?>
                 </p>
                 <div>
-                    <p class="number">
+                    <p class="number" style="color: <?= $driver->teamColor ?>">
                         <?= $driver->number ?>
                     </p>
                     <img src="<?= $driver->image ?>" alt="picture of <?= $driver->firstName . " " . $driver->lastName ?>" />
