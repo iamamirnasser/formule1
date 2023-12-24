@@ -14,17 +14,24 @@ if (isset($_GET["season"]) && in_array($_GET["season"], $validSeasons)) {
 // All the order option we allow and their column name in the database
 $validSorts = [
     "Points" => "rankings.points",
-    "Last Name" => "last_name",
-    "First Name" => "first_name",
     "Podiums" => "podiums",
     "Championships" => "drivers.world_championships",
-    "GP entered" => "grands_prix_entered"];
+    "GP entered" => "grands_prix_entered",
+    "Last Name" => "last_name",
+    "First Name" => "first_name"
+];
 // default is career points or season points
 $sort = $validSorts["Points"];
 // if a sort option is given check if it's in the allowed list and set sort to the selected one
 if (isset($_GET["sort"]) && array_key_exists($_GET["sort"], $validSorts)) {
     $sort = $validSorts[$_GET["sort"]];
 }
+
+$sortsAbbr = [
+    "Points" => "rankings.points",
+    "Podiums" => "podiums",
+    "Titles" => "drivers.world_championships",
+    "GP" => "grands_prix_entered"];
 
 // get drivers with selected filter and order from database
 $drivers = getdrivers($season, $sort);
@@ -90,9 +97,20 @@ $drivers = getdrivers($season, $sort);
                     <?= $driver->team ?>
                 </p>
                 <div>
+
                     <p class="number" style="color: <?= $driver->teamColor ?>">
                         <?= $driver->number ?>
                     </p>
+                    <?php if ($sort != "first_name" && $sort != "last_name"): ?>
+                        <div class="points">
+                            <p>
+                                <?= array_search($sort, $sortsAbbr) ?>
+                            </p>
+                            <p>
+                                <?= $driver->filter ?>
+                            </p>
+                        </div>
+                    <?php endif; ?>
                     <img src="<?= $driver->image ?>" alt="picture of <?= $driver->firstName . " " . $driver->lastName ?>" />
                 </div>
             </div>
