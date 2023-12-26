@@ -2,39 +2,19 @@
 require('ENV.php');
 require('includes/db.inc.php');
 
-// All the seasons we allow to filter on
-$validSeasons = ["All", 2023, 2022, 2021, 2020, 2019];
-// default is all seasons
-$season = $validSeasons[0];
-// if a season is given check if it's in the allowed list and set the season to the selected one
-if (isset($_GET["season"]) && in_array($_GET["season"], $validSeasons)) {
-    $season = $_GET["season"];
+$driver = NULL;
+$driverId = NULL;
+if(isset($_GET['id']) && is_numeric($_GET['id'])){
+    $driverId = (int) $_GET['id'];
+    $driver = getDriver($driverId);
+
+    if(!$driver) {
+        header("Location: index.php");
+        exit;
+    }
+
 }
 
-// All the order option we allow and their column name in the database
-$validSorts = [
-    "Points" => "rankings.points",
-    "Podiums" => "podiums",
-    "Championships" => "drivers.world_championships",
-    "GP entered" => "grands_prix_entered",
-    "Last Name" => "last_name",
-    "First Name" => "first_name"
-];
-// default is career points or season points
-$sort = $validSorts["Points"];
-// if a sort option is given check if it's in the allowed list and set sort to the selected one
-if (isset($_GET["sort"]) && array_key_exists($_GET["sort"], $validSorts)) {
-    $sort = $validSorts[$_GET["sort"]];
-}
-
-$sortsAbbr = [
-    "Points" => "rankings.points",
-    "Podiums" => "podiums",
-    "Titles" => "drivers.world_championships",
-    "GP" => "grands_prix_entered"];
-
-// get drivers with selected filter and order from database
-$drivers = getdrivers($season, $sort);
 
 ?>
 <!DOCTYPE html>
@@ -51,16 +31,67 @@ $drivers = getdrivers($season, $sort);
 
 <body>
     <header>
-        <a class="logo">formule 1</a>
+        <a class="logo" href="index.php">formule 1</a>
         <a href="admin/login.php" class="btn login">Login</a>
         <!-- <a href="admin/register.php" class="btn register">Register</a> -->
     </header>
-    <main>
-       
+    <main class="detail__container">
+        <div>
+            <div class="image__container">
+                <img class="detail__container--image" src="/images/drivers/<?= $driver->image_1 != NULL ? $driver->last_name : "no-image"?>.jpg"/>
+            </div>
+            <div class="driver_number">
+                <span><?=$driver->number?></span>
+                <img src="https://media.formula1.com/content/dam/fom-website/flags/<?= $driver->country?>.gif" class="country_flag"  >
+                <h1><?= $driver->fullName?></h1>
+            </div>
+        </div>
+       <div class="detail__container--info">
+
+       <table>
+            <tr>
+                <th><span>Team</span></th>
+                <td><?= $driver->team?></td>
+            </tr>
+            <tr>
+                <th><span>Country</span></th>
+                <td><?= $driver->country?></td>
+            </tr>
+            <tr>
+                <th><span>Podiums</span></th>
+                <td><?= $driver->podiums?></td>
+            </tr>
+            <tr>
+                <th><span>Points</span></th>
+                <td><?= $driver->career_points?></td>
+            </tr>
+            <tr>
+                <th><span>Grands Prix entered</span></th>
+                <td><?= $driver->grands_prix_entered?></td>
+            </tr>
+            <tr>
+                <th><span>World Championship</span></th>
+                <td><?= $driver->world_championships?></td>
+            </tr>
+            <tr>
+                <th><span>Date of birth</span></th>
+                <td><?= $driver->birthdate?></td>
+            </tr>
+            <tr>
+                <th><span>Place of birth</span></th>
+                <td><?= $driver->birthplace?></td>
+            </tr>
+    </table>
+       </div>
+       <div class="detail__container--biography">
+            <h1>Biography</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum vero et esse itaque temporibus facere harum, nam laudantium ullam consequatur adipisci animi ea impedit excepturi inventore, veritatis sit magni reprehenderit. Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet repellendus suscipit quasi ipsum in exercitationem qui quas dolor sint eos repellat autem enim, doloremque quia odit tempore architecto illum quaerat.</p>
+       </div>
     </main>
     <footer>
-
-        <img src="/images/f1-logos_black.png" alt="f1 logo">
+        <a href="index.php">
+            <img src="/images/f1-logos_black.png" alt="f1 logo">
+        </a>
         <p>©
             <?= date('Y') ?> Formula One World Championship Limited
         </p>

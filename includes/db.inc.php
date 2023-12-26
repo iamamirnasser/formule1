@@ -50,7 +50,32 @@ function getdrivers($season, $sort): array
   $stmt = connectToDB()->prepare($sql);
   $stmt->execute();
 
-  $driver = $stmt->fetchall(PDO::FETCH_OBJ);
+  $drivers = $stmt->fetchall(PDO::FETCH_OBJ);
+
+  return $drivers;
+}
+
+
+function getDriver($id) {
+  $sql = "SELECT drivers.id ,concat(first_name, ' ' , last_name) as fullName, last_name, number, image, image_1, 
+  teams.name as team, birthdate, 
+  birthplace, grands_prix_entered, 
+  drivers.world_championships, podiums, career_points, 
+  nationality, country
+  FROM drivers
+  INNER JOIN seasons ON seasons.driver_id = drivers.id
+  INNER JOIN teams ON seasons.team_id = teams.id
+  WHERE drivers.id = :id";
+  $stmt = connectToDB()->prepare($sql);
+  $stmt->execute(["id" => $id]);
+
+  $driver = $stmt->fetch(PDO::FETCH_OBJ);
+
+  if(!$driver) {
+    return false;
+  } 
 
   return $driver;
+
+
 }

@@ -123,8 +123,9 @@ $drivers = getdrivers($season, $sort);
         <?php endforeach; ?>
     </main>
     <footer>
-
-        <img src="/images/f1-logos_black.png" alt="f1 logo">
+        <a href="index.php">
+            <img src="/images/f1-logos_black.png" alt="f1 logo">
+        </a>
         <p>©
             <?= date('Y') ?> Formula One World Championship Limited
         </p>
