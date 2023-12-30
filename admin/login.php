@@ -36,27 +36,26 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
 
 <body>
 
-    <div class="container">
+    <div class="login">
         <h1>Admin login</h1>
 
         <?php if ($error): ?>
-            <div class="alert alert-danger" role="alert">
+            <div class="alert" role="alert">
                 Incorrect login.
             </div>
         <?php endif; ?>
 
         <form method="post" action="login.php">
-            <div class="mb-3">
-                <label for="username" class="form-label">Username</label>
-                <input type="text" class="form-control" id="username" name="username"
-                    value="<?= @$_POST['username']; ?>">
-            </div>
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password" name="password" value="">
-            </div>
-            <button type="submit" class="btn btn-primary">Login</button>
-            <a href="index.php" class="btn btn-outline-primary">Back</a>
+
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" name="username" value="<?= @$_POST['username']; ?>">
+
+
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password" value="">
+
+            <button type="submit" class="button primary">Login</button>
+            <a href="../index.php" class="button">Back</a>
         </form>
     </div>
 </body>
