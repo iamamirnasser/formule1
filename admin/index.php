@@ -33,11 +33,11 @@ $drivers = getDrivers();
     <header>
         <a class="logo" href="../index.php"> Formule 1 </a>
 
-        <ul>
+        <!-- <ul>
             <li><a href="#">Drivers</a></li>
             <li><a href="#">Teams</a></li>
 
-        </ul>
+        </ul> -->
 
 
         <div class="userinfo">

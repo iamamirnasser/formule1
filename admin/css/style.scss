@@ -65,6 +65,14 @@ header {
     }
   }
 }
+@media (max-width: 500px) {
+  header > .userinfo > p {
+    display: none;
+  }
+  header > .userinfo > .btn {
+    padding: 1rem 2rem;
+  }
+}
 // MAIN //
 main {
   background-color: white;
@@ -101,12 +109,53 @@ main {
     }
     th {
       font-weight: bold;
-      font-size: 1.8rem;
       border: none;
     }
     tr:nth-child(even) {
       background-color: #f2f2f2;
     }
+  }
+}
+@media (max-width: 1200px) {
+  td:nth-child(11),
+  th:nth-child(11) {
+    display: none;
+  }
+  td:nth-child(10),
+  th:nth-child(10) {
+    display: none;
+  }
+  td:nth-child(9),
+  th:nth-child(9) {
+    display: none;
+  }
+  td:nth-child(8),
+  th:nth-child(8) {
+    display: none;
+  }
+  td:nth-child(7),
+  th:nth-child(7) {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  td:nth-child(6),
+  th:nth-child(6) {
+    display: none;
+  }
+  td:nth-child(5),
+  th:nth-child(5) {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  td:nth-child(5),
+  th:nth-child(5) {
+    display: none;
+  }
+  td:nth-child(4),
+  th:nth-child(4) {
+    display: none;
   }
 }
 
@@ -138,6 +187,10 @@ div.login {
     }
     input {
       margin-bottom: 1rem;
+      padding: 0.5rem;
+      font-size: 1.6rem;
+      border-radius: 6px;
+      border: 1px solid lightgrey;
     }
     .button {
       border: none;
