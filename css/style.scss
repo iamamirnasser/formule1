@@ -477,9 +477,7 @@ footer p {
   }
 
   .detail__container {
-    .driver_number h1 {
-      font-size: 3.5rem;
-    }
+    column-gap: 0;
 
     &--info {
       padding: 3rem 2rem;
@@ -493,6 +491,12 @@ footer p {
 
       p {
         font-size: 1.6rem;
+      }
+    }
+
+    &--image {
+      .driver_number {
+        padding-left: 2rem;
       }
     }
   }
@@ -515,6 +519,12 @@ footer p {
           }
         }
       }
+    }
+  }
+
+  .detail__container {
+    .driver_number h1 {
+      font-size: 3.5rem;
     }
   }
 }
