@@ -36,7 +36,7 @@ if(isset($_GET['id']) && is_numeric($_GET['id'])){
         <!-- <a href="admin/register.php" class="btn register">Register</a> -->
     </header>
     <main class="detail__container">
-        <div>
+        <div class="detail__container--image">
             <div class="image__container">
                 <img class="detail__container--image" src="/images/drivers/<?= $driver->image_1 != NULL ? $driver->last_name : "no-image"?>.jpg"/>
             </div>
@@ -47,41 +47,40 @@ if(isset($_GET['id']) && is_numeric($_GET['id'])){
             </div>
         </div>
        <div class="detail__container--info">
-
-       <table>
-            <tr>
-                <th><span>Team</span></th>
-                <td><?= $driver->team?></td>
-            </tr>
-            <tr>
-                <th><span>Country</span></th>
-                <td><?= $driver->country?></td>
-            </tr>
-            <tr>
-                <th><span>Podiums</span></th>
-                <td><?= $driver->podiums?></td>
-            </tr>
-            <tr>
-                <th><span>Points</span></th>
-                <td><?= $driver->career_points?></td>
-            </tr>
-            <tr>
-                <th><span>Grands Prix entered</span></th>
-                <td><?= $driver->grands_prix_entered?></td>
-            </tr>
-            <tr>
-                <th><span>World Championship</span></th>
-                <td><?= $driver->world_championships?></td>
-            </tr>
-            <tr>
-                <th><span>Date of birth</span></th>
-                <td><?= $driver->birthdate?></td>
-            </tr>
-            <tr>
-                <th><span>Place of birth</span></th>
-                <td><?= $driver->birthplace?></td>
-            </tr>
-    </table>
+            <table>
+                <tr>
+                    <th><span>Team</span></th>
+                    <td><?= $driver->team?></td>
+                </tr>
+                <tr>
+                    <th><span>Country</span></th>
+                    <td><?= $driver->country?></td>
+                </tr>
+                <tr>
+                    <th><span>Podiums</span></th>
+                    <td><?= $driver->podiums?></td>
+                </tr>
+                <tr>
+                    <th><span>Points</span></th>
+                    <td><?= $driver->career_points?></td>
+                </tr>
+                <tr>
+                    <th><span>Grands Prix entered</span></th>
+                    <td><?= $driver->grands_prix_entered?></td>
+                </tr>
+                <tr>
+                    <th><span>World Championship</span></th>
+                    <td><?= $driver->world_championships?></td>
+                </tr>
+                <tr>
+                    <th><span>Date of birth</span></th>
+                    <td><?= $driver->birthdate?></td>
+                </tr>
+                <tr>
+                    <th><span>Place of birth</span></th>
+                    <td><?= $driver->birthplace?></td>
+                </tr>
+            </table>
        </div>
        <div class="detail__container--biography">
             <h1>Biography</h1>
