@@ -9,11 +9,88 @@ if (!isset($_SESSION['uid'])) {
 require('ENV.php');
 require('includes/db.inc.php');
 
-$drivers = getDrivers();
+// check if id is set else redirect to home page
+if (isset($_GET["id"])) {
+    $id = $_GET["id"];
+} else {
+    header("Location: index.php");
+    exit;
+}
 
-// echo "<pre>";
-// print_r($drivers);
-// echo "</pre>";
+
+$driver = getDriverById($id);
+// if the databse returns false because the id doesn't exit, return to home page
+if (!$driver) {
+    header("Location: index.php");
+    exit;
+}
+$errors = [];
+
+// validation
+if (count($_POST) > 0) {
+    if (!isset($_POST["firstname"]) || strlen(trim($_POST["firstname"])) == 0) {
+        $errors["firstname"] = true;
+    }
+    if (!isset($_POST["lastname"]) || strlen(trim($_POST["lastname"])) == 0) {
+        $errors["lastname"] = true;
+    }
+    if (!isset($_POST["abbr"]) || strlen(trim($_POST["abbr"])) != 3) {
+        $errors["abbr"] = true;
+    }
+    if (!isset($_POST["number"]) || ($_POST["number"] <= 0 || $_POST["number"] >= 100)) {
+        $errors["number"] = true;
+    }
+    if (!isset($_POST["country"]) || strlen(trim($_POST["country"])) == 0) {
+        $errors["country"] = true;
+    }
+    if (!isset($_POST["birthdate"])) {
+        $errors["birthdate"] = true;
+    } else {
+        $dateToCheck = explode("-", $_POST["birthdate"]);
+        if (count($dateToCheck) != 3 || !checkdate((int) $dateToCheck[1], (int) $dateToCheck[2], (int) $dateToCheck[0])) {
+
+            $errors["birthdate"] = true;
+        }
+    }
+    if (!isset($_POST["birthplace"]) || strlen(trim($_POST["birthplace"])) == 0) {
+        $errors["birthplace"] = true;
+    }
+    if (!isset($_POST["gp"]) || (int) $_POST["gp"] < 0) {
+        $errors["gp"] = true;
+    }
+    if (!isset($_POST["titles"]) || (int) $_POST["titles"] < 0) {
+        $errors["titles"] = true;
+    }
+    if (!isset($_POST["podiums"]) || (int) $_POST["podiums"] < 0) {
+        $errors["podiums"] = true;
+    }
+    if (!isset($_POST["points"]) || (int) $_POST["points"] < 0) {
+        $errors["points"] = true;
+    }
+
+    if (count($errors) == 0) {
+        $tokens = [
+            "id" => $driver->id,
+            "first_name" => trim($_POST["firstname"]),
+            "last_name" => trim($_POST["lastname"]),
+            "abbr" => trim($_POST["abbr"]),
+            "number" => $_POST["number"],
+            "country" => trim($_POST["country"]),
+            "birthdate" => $_POST["birthdate"],
+            "birthplace" => trim($_POST["birthplace"]),
+            "grands_prix_entered" => $_POST["gp"],
+            "world_championships" => $_POST["titles"],
+            "podiums" => $_POST["podiums"],
+            "career_points" => $_POST["points"],
+        ];
+        updateDriverById($tokens);
+        header("Location: index.php");
+        exit;
+    }
+
+}
+
+
 
 ?>
 <!DOCTYPE html>
@@ -44,56 +121,63 @@ $drivers = getDrivers();
 
 
     <main>
-        <form action="">
-            <div>
+        <?php if ($errors): ?>
+            <div class="alert">
+                The inputs highlighted in red are invalid
+            </div>
+        <?php endif; ?>
+        <form action="edit.php?id=<?= $driver->id ?>" method="POST">
+            <div <?= isset($errors["firstname"]) ? "class='invalid'" : "" ?>>
                 <label for="firstname">First name</label>
-                <input type="text" id="firstname" name="firstname">
+                <input type="text" id="firstname" name="firstname" value="<?= $driver->first_name ?>" required>
             </div>
-            <div>
+            <div <?= isset($errors["lastname"]) ? "class='invalid'" : "" ?>>
                 <label for="lastname">Last name</label>
-                <input type="text" id="lastname" name="lastname">
+                <input type="text" id="lastname" name="lastname" value="<?= $driver->last_name ?>" required>
             </div>
-            <div>
+            <div <?= isset($errors["abbr"]) ? "class='invalid'" : "" ?>>
                 <label for="abbr">Abbreviation</label>
-                <input type="text" id="abbr" name="abbr">
+                <input type="text" id="abbr" name="abbr" value="<?= $driver->abbr ?>" required>
             </div>
-            <div>
+            <div <?= isset($errors["number"]) ? "class='invalid'" : "" ?>>
                 <label for="number">Number</label>
-                <input type="number" id="number" name="number">
+                <input type="number" id="number" name="number" value="<?= $driver->number ?>" required min="1"
+                    max="100">
             </div>
-            <div>
+            <div <?= isset($errors["country"]) ? "class='invalid'" : "" ?>>
                 <label for="country">Country</label>
-                <input type="text" id="country" name="country">
+                <input type="text" id="country" name="country" value="<?= $driver->country ?>" required>
             </div>
-            <div>
-                <label for="birthday">Birthday</label>
-                <input type="date" id="birthday" name="birthday">
+            <div <?= isset($errors["birthdate"]) ? "class='invalid'" : "" ?>>
+                <label for="birthdate">Birthdate</label>
+                <input type="date" id="birthdate" name="birthdate" value="<?= $driver->birthdate ?>" required>
             </div>
-            <div>
+            <div <?= isset($errors["birthplace"]) ? "class='invalid'" : "" ?>>
                 <label for="birthplace">Birthplace</label>
-                <input type="text" id="birthplace" name="birthplace">
+                <input type="text" id="birthplace" name="birthplace" value="<?= $driver->birthplace ?>" required>
             </div>
-            <div>
+            <div <?= isset($errors["gp"]) ? "class='invalid'" : "" ?>>
                 <label for="gp">GP entered </label>
-                <input type="number" id="gp" name="gp">
+                <input type="number" id="gp" name="gp" value="<?= $driver->grands_prix_entered ?>" required min="0">
             </div>
-            <div>
+            <div <?= isset($errors["titles"]) ? "class='invalid'" : "" ?>>
                 <label for="titles">Titles</label>
-                <input type="number" id="titles" name="titles">
+                <input type="number" id="titles" name="titles" value="<?= $driver->world_championships ?>" required
+                    min="0">
             </div>
-            <div>
+            <div <?= isset($errors["podiums"]) ? "class='invalid'" : "" ?>>
                 <label for="podiums">Podiums</label>
-                <input type="number" id="podiums" name="podiums">
+                <input type="number" id="podiums" name="podiums" value="<?= $driver->podiums ?>" required min="0">
             </div>
-            <div>
+            <div <?= isset($errors["points"]) ? "class='invalid'" : "" ?>>
                 <label for="points">Points</label>
-                <input type="number" id="points" name="points">
+                <input type="number" id="points" name="points" value="<?= $driver->career_points ?>" required min="0"
+                    placeholder="0">
             </div>
-            <div>
 
-                <input type="submit" value="Submit">
-                <a href="index.php"> <button> Back</button></a>
-            </div>
+
+            <input type="submit" value="Submit">
+            <a href="index.php">Back</a>
         </form>
     </main>
 

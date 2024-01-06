@@ -34,7 +34,7 @@ function isValidLogin(string $user, string $pass): bool|object
   return $user;
 }
 
-function getDrivers()
+function getDrivers(): array
 {
   $sql = "SELECT id, CONCAT(first_name,' ',last_name) as name, abbr, number, nationality, country, birthdate, birthplace, grands_prix_entered, world_championships, podiums, career_points
       FROM drivers
@@ -45,4 +45,38 @@ function getDrivers()
 
   $drivers = $stmt->fetchAll(PDO::FETCH_OBJ);
   return $drivers;
+}
+
+function getDriverById(int $id): object|bool
+{
+  $sql = "SELECT id,first_name,last_name, abbr, number, nationality, country, birthdate, birthplace, grands_prix_entered, world_championships, podiums, career_points
+      FROM drivers
+      where status = 1  AND id=$id"
+  ;
+
+  $stmt = connectToDB()->prepare($sql);
+  $stmt->execute([]);
+
+  $driver = $stmt->fetch(PDO::FETCH_OBJ);
+  return $driver;
+}
+
+function updateDriverById(array $tokens): void
+{
+  $sql = "UPDATE drivers
+  SET first_name = :first_name,
+  last_name = :last_name,
+  abbr = :abbr,
+  number = :number,
+  country = :country,
+  birthdate = :birthdate,
+  birthplace = :birthplace,
+  grands_prix_entered = :grands_prix_entered,
+  world_championships = :world_championships,
+  podiums = :podiums,
+  career_points = :career_points
+  WHERE id = :id";
+
+  $stmt = connectToDB()->prepare($sql);
+  $stmt->execute($tokens);
 }

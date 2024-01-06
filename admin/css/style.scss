@@ -115,12 +115,23 @@ main {
       background-color: #f2f2f2;
     }
   }
+  // EDIT PAGE //
+  .alert {
+    text-align: center;
+    color: red;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+  }
   form {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    padding: 0 5rem;
+
     gap: 3.5rem 2rem;
     font-size: 1.6rem;
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
     div {
       display: grid;
       input {
@@ -128,26 +139,48 @@ main {
         padding: 0.5rem;
         border: 1px solid lightgrey;
         border-radius: 6px;
+        width: 100%;
       }
     }
+    .invalid {
+      color: red;
+      input {
+        border: 1px solid red;
+      }
+      p {
+        text-align: center;
+      }
+    }
+    input[type="submit"],
+    a {
+      font-size: 1.6rem;
+      justify-self: center;
+      padding: 0.5rem;
+      width: 100%;
+      border: 1px solid #0d6efd;
+      border-radius: 6px;
+    }
+    input[type="submit"] {
+      background-color: #0d6efd;
+      color: white;
+      grid-column: 2;
+    }
 
+    a {
+      text-align: center;
+      text-decoration: none;
+      color: #0d6efd;
+    }
+
+    div:nth-child(1),
+    div:nth-child(2),
     div:nth-child(3),
-    div:nth-child(4) {
-      grid-row: 2;
-    }
-    div:nth-child(5),
-    div:nth-child(6),
+    div:nth-child(4),
     div:nth-child(7) {
-      grid-row: 3;
-    }
-    div:nth-child(8),
-    div:nth-child(9),
-    div:nth-child(10),
-    div:nth-child(11) {
-      grid-row: 4;
+      grid-column: span 2;
     }
     div:nth-child(12) {
-      grid-row: 5;
+      grid-column: 2 / 4;
     }
   }
 }
