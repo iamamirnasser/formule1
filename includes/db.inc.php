@@ -62,11 +62,19 @@ function getDriver($id)
   teams.name as team, birthdate, 
   birthplace, grands_prix_entered, 
   drivers.world_championships, podiums, career_points, 
-  nationality, country
+  nationality, country,
+  GROUP_CONCAT(rankings.season) as seasons,
+  GROUP_CONCAT(teams.short_name) as teamShort,
+  GROUP_CONCAT(teams.name) as teamLong,
+  GROUP_CONCAT(rankings.position) as position,
+  GROUP_CONCAT(rankings.points) as points,
+  GROUP_CONCAT(rankings.wins) as wins
   FROM drivers
-  INNER JOIN seasons ON seasons.driver_id = drivers.id
-  INNER JOIN teams ON seasons.team_id = teams.id
-  WHERE drivers.id = :id";
+  INNER JOIN rankings ON drivers.id = rankings.driver_id
+  INNER JOIN teams ON rankings.team_id = teams.id
+  WHERE drivers.id = :id
+  GROUP BY drivers.id;
+  ";
   $stmt = connectToDB()->prepare($sql);
   $stmt->execute(["id" => $id]);
 

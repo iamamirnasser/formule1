@@ -31,7 +31,8 @@ $sortsAbbr = [
     "Points" => "rankings.points",
     "Podiums" => "podiums",
     "Titles" => "drivers.world_championships",
-    "GP" => "grands_prix_entered"];
+    "GP" => "grands_prix_entered"
+];
 
 // get drivers with selected filter and order from database
 $drivers = getdrivers($season, $sort);
@@ -89,7 +90,7 @@ $drivers = getdrivers($season, $sort);
     </div>
     <main>
         <?php foreach ($drivers as $driver): ?>
-            <a href="driverDetail.php?id=<?= $driver->id?>">
+            <a href="driverDetail.php?id=<?= $driver->id ?>">
                 <div class="driver">
                     <p class="name firstname">
                         <?= $driver->firstName ?>
@@ -116,7 +117,8 @@ $drivers = getdrivers($season, $sort);
                                 </p>
                             </div>
                         <?php endif; ?>
-                        <img src="<?= $driver->image ?>" alt="picture of <?= $driver->firstName . " " . $driver->lastName ?>" />
+                        <img src="<?= $driver->image ?>"
+                            alt="picture of <?= $driver->firstName . " " . $driver->lastName ?>" />
                     </div>
                 </div>
             </a>
