@@ -189,7 +189,7 @@ main {
     }
     p.team {
       color: grey;
-      font-size: 1.4rem;
+      font-size: 1.6rem;
     }
 
     & > div {
@@ -337,6 +337,93 @@ footer p {
 }
 
 //// BREAK POINTS ////
+@media (max-width: 1000px) {
+  main {
+    div.driver {
+      p.team {
+        font-size: 1.5rem;
+      }
+      & > div {
+        p.number {
+          font-size: 5rem;
+        }
+        div.points {
+          font-size: 1.2rem;
+          p:last-child {
+            font-size: 1.8rem;
+          }
+        }
+      }
+    }
+  }
+
+  .detail__container {
+    .driver_number h1 {
+      font-size: 3.5rem;
+    }
+  }
+}
+@media (max-width: 800px) {
+  main {
+    padding: 4rem 2rem;
+    grid-template-columns: 1fr 1fr;
+    div.driver {
+      p.team {
+        font-size: 1.4rem;
+      }
+      & > div {
+        div.points {
+          font-size: 1rem;
+          p:last-child {
+            font-size: 1.6rem;
+          }
+        }
+      }
+    }
+  }
+
+  .navbar {
+    gap: 0;
+    padding: 3rem 1rem;
+    div {
+      padding: 0.6rem 1rem;
+      font-size: 1.45rem;
+      &:hover {
+        padding: 0.6rem 1rem;
+        margin: 0 1rem;
+      }
+    }
+  }
+
+  footer p {
+    font-size: 1.2rem;
+  }
+
+  .detail__container {
+    column-gap: 0;
+
+    &--info {
+      padding: 3rem 2rem;
+
+      span {
+        font-size: 1.7rem;
+      }
+    }
+    &--biography {
+      margin-left: 0;
+
+      p {
+        font-size: 1.6rem;
+      }
+    }
+
+    &--image {
+      .driver_number {
+        padding-left: 2rem;
+      }
+    }
+  }
+}
 
 @media (max-width: 450px) {
   main {
@@ -345,15 +432,15 @@ footer p {
     div.driver {
       border-width: 2px;
       p.firstname {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
       }
       p.lastname {
-        font-size: 1.8rem;
+        font-size: 1.9rem;
       }
       & > div {
         grid-template-rows: 1fr 1fr auto;
         p.number {
-          font-size: 3rem;
+          font-size: 3.25rem;
           grid-area: 2 / 1 / 3 / 2;
         }
         div.points {
@@ -372,7 +459,7 @@ footer p {
         }
       }
       p.team {
-        font-size: 0.85rem;
+        font-size: 1.2rem;
       }
     }
   }
@@ -436,95 +523,6 @@ footer p {
       p {
         font-size: 1.2rem;
       }
-    }
-  }
-}
-
-@media (max-width: 800px) {
-  main {
-    padding: 4rem 2rem;
-    grid-template-columns: 1fr 1fr;
-    div.driver {
-      p.team {
-        font-size: 1.2rem;
-      }
-      & > div {
-        div.points {
-          font-size: 1rem;
-          p:last-child {
-            font-size: 1.6rem;
-          }
-        }
-      }
-    }
-  }
-
-  .navbar {
-    gap: 0;
-    padding: 3rem 1rem;
-    div {
-      padding: 0.6rem 1rem;
-      font-size: 1.45rem;
-      &:hover {
-        padding: 0.6rem 1rem;
-        margin: 0 1rem;
-      }
-    }
-  }
-
-  footer p {
-    font-size: 1.2rem;
-  }
-
-  .detail__container {
-    column-gap: 0;
-
-    &--info {
-      padding: 3rem 2rem;
-
-      span {
-        font-size: 1.7rem;
-      }
-    }
-    &--biography {
-      margin-left: 0;
-
-      p {
-        font-size: 1.6rem;
-      }
-    }
-
-    &--image {
-      .driver_number {
-        padding-left: 2rem;
-      }
-    }
-  }
-}
-
-@media (max-width: 1000px) {
-  main {
-    div.driver {
-      p.team {
-        font-size: 1.3rem;
-      }
-      & > div {
-        p.number {
-          font-size: 5rem;
-        }
-        div.points {
-          font-size: 1.2rem;
-          p:last-child {
-            font-size: 1.8rem;
-          }
-        }
-      }
-    }
-  }
-
-  .detail__container {
-    .driver_number h1 {
-      font-size: 3.5rem;
     }
   }
 }
