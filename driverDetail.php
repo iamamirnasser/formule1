@@ -120,7 +120,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
                     <th>Team</th>
                     <th>Position</th>
                     <th>Points</th>
-                    <th>Podiums</th>
+                    <th>Wins</th>
                 </tr>
                 <?php
                 $seasons = explode(",", $driver->seasons);
