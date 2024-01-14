@@ -58,7 +58,7 @@ function getdrivers($season, $sort): array
 
 function getDriver($id)
 {
-  $sql = "SELECT drivers.id ,concat(first_name, ' ' , last_name) as fullName, last_name, number, image, image_1, 
+  $sql = "SELECT drivers.id ,concat(first_name, ' ' , last_name) as fullName, last_name, number, image, image_1, biography,
   teams.name as team, birthdate, 
   birthplace, grands_prix_entered, 
   drivers.world_championships, podiums, career_points, 

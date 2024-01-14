@@ -25,7 +25,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formule 1 Drivers</title>
+    <title>Formule 1 | <?= $driver ? $driver->fullName : 'Drivers'?></title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <?php include("includes/cs.inc.php"); ?>
 </head>
@@ -106,11 +106,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         </div>
         <div class="detail__container--biography">
             <h1>Biography</h1>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum vero et esse itaque temporibus facere
-                harum, nam laudantium ullam consequatur adipisci animi ea impedit excepturi inventore, veritatis sit
-                magni reprehenderit. Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet repellendus suscipit
-                quasi ipsum in exercitationem qui quas dolor sint eos repellat autem enim, doloremque quia odit tempore
-                architecto illum quaerat.</p>
+            <p><?= $driver->biography ?></p>
         </div>
         <div class="seasons">
             <table>
