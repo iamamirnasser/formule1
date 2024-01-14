@@ -145,50 +145,62 @@ if (count($_POST) > 0) {
         <form action="edit.php?id=<?= $driver[0]->id ?>" method="POST">
             <div <?= isset($errors["firstname"]) ? "class='invalid'" : "" ?>>
                 <label for="firstname">First name</label>
-                <input type="text" id="firstname" name="firstname" value="<?= $driver[0]->first_name ?>" required>
+                <input type="text" id="firstname" name="firstname"
+                    value="<?= isset($_POST["firstname"]) ? $_POST["firstname"] : $driver[0]->first_name ?>" required>
             </div>
             <div <?= isset($errors["lastname"]) ? "class='invalid'" : "" ?>>
                 <label for="lastname">Last name</label>
-                <input type="text" id="lastname" name="lastname" value="<?= $driver[0]->last_name ?>" required>
+                <input type="text" id="lastname" name="lastname"
+                    value="<?= isset($_POST["lastname"]) ? $_POST["lastname"] : $driver[0]->last_name ?>" required>
             </div>
             <div <?= isset($errors["abbr"]) ? "class='invalid'" : "" ?>>
                 <label for="abbr">Abbreviation</label>
-                <input type="text" id="abbr" name="abbr" value="<?= $driver[0]->abbr ?>" required>
+                <input type="text" id="abbr" name="abbr"
+                    value="<?= isset($_POST["abbr"]) ? $_POST["abbr"] : $driver[0]->abbr ?>" required>
             </div>
             <div <?= isset($errors["number"]) ? "class='invalid'" : "" ?>>
                 <label for="number">Number</label>
-                <input type="number" id="number" name="number" value="<?= $driver[0]->number ?>" required min="1"
+                <input type="number" id="number" name="number"
+                    value="<?= isset($_POST["number"]) ? $_POST["number"] : $driver[0]->number ?>" required min="1"
                     max="100">
             </div>
             <div <?= isset($errors["country"]) ? "class='invalid'" : "" ?>>
                 <label for="country">Country</label>
-                <input type="text" id="country" name="country" value="<?= $driver[0]->country ?>" required>
+                <input type="text" id="country" name="country"
+                    value="<?= isset($_POST["country"]) ? $_POST["country"] : $driver[0]->country ?>" required>
             </div>
             <div <?= isset($errors["birthdate"]) ? "class='invalid'" : "" ?>>
                 <label for="birthdate">Birthdate</label>
-                <input type="date" id="birthdate" name="birthdate" value="<?= $driver[0]->birthdate ?>" required>
+                <input type="date" id="birthdate" name="birthdate"
+                    value="<?= isset($_POST["birthdate"]) ? $_POST["birthdate"] : $driver[0]->birthdate ?>" required>
             </div>
             <div <?= isset($errors["birthplace"]) ? "class='invalid'" : "" ?>>
                 <label for="birthplace">Birthplace</label>
-                <input type="text" id="birthplace" name="birthplace" value="<?= $driver[0]->birthplace ?>" required>
+                <input type="text" id="birthplace" name="birthplace"
+                    value="<?= isset($_POST["birthplace"]) ? $_POST["birthplace"] : $driver[0]->birthplace ?>" required>
             </div>
             <div <?= isset($errors["gp"]) ? "class='invalid'" : "" ?>>
                 <label for="gp">GP entered </label>
-                <input type="number" id="gp" name="gp" value="<?= $driver[0]->grands_prix_entered ?>" required min="0">
+                <input type="number" id="gp" name="gp"
+                    value="<?= isset($_POST["gp"]) ? $_POST["gp"] : $driver[0]->grands_prix_entered ?>" required
+                    min="0">
             </div>
             <div <?= isset($errors["titles"]) ? "class='invalid'" : "" ?>>
                 <label for="titles">Titles</label>
-                <input type="number" id="titles" name="titles" value="<?= $driver[0]->world_championships ?>" required
+                <input type="number" id="titles" name="titles"
+                    value="<?= isset($_POST["titles"]) ? $_POST["titles"] : $driver[0]->world_championships ?>" required
                     min="0">
             </div>
             <div <?= isset($errors["podiums"]) ? "class='invalid'" : "" ?>>
                 <label for="podiums">Podiums</label>
-                <input type="number" id="podiums" name="podiums" value="<?= $driver[0]->podiums ?>" required min="0">
+                <input type="number" id="podiums" name="podiums"
+                    value="<?= isset($_POST["podiums"]) ? $_POST["podiums"] : $driver[0]->podiums ?>" required min="0">
             </div>
             <div <?= isset($errors["points"]) ? "class='invalid'" : "" ?>>
                 <label for="points">Points</label>
-                <input type="number" id="points" name="points" value="<?= $driver[0]->career_points ?>" required min="0"
-                    placeholder="0">
+                <input type="number" id="points" name="points"
+                    value="<?= isset($_POST["points"]) ? $_POST["points"] : $driver[0]->career_points ?>" required
+                    min="0" placeholder="0">
             </div>
             <?php foreach ($driver as $season): ?>
                 <div class="season">
