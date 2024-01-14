@@ -39,8 +39,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     <main class="detail__container">
         <div class="detail__container--image">
             <div class="image__container">
-                <img class="detail__container--image"
-                    src="/images/drivers/<?= $driver->image_1 != NULL ? $driver->last_name : "no-image" ?>.jpg" />
+                <img class="detail__container--image" src="<?= $driver->image_1?>"/>
             </div>
             <div class="driver_number">
                 <span>
@@ -158,7 +157,6 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
         <p>©
             <?= date('Y') ?> Formula One World Championship Limited
         </p>
-
     </footer>
 </body>
 
