@@ -24,6 +24,7 @@ if (!$driver) {
     header("Location: index.php");
     exit;
 }
+$teams = getTeams();
 $errors = [];
 
 // validation
@@ -70,7 +71,7 @@ if (count($_POST) > 0) {
 
     if (count($errors) == 0) {
         $tokens = [
-            "id" => $driver->id,
+            "id" => $driver[0]->id,
             "first_name" => trim($_POST["firstname"]),
             "last_name" => trim($_POST["lastname"]),
             "abbr" => trim($_POST["abbr"]),
@@ -83,15 +84,30 @@ if (count($_POST) > 0) {
             "podiums" => $_POST["podiums"],
             "career_points" => $_POST["points"],
         ];
+        for ($i = 0; $i < count($_POST["rankingId"]); $i++) {
+            $tokens2 = [
+                "rankingId" => $_POST["rankingId"][$i],
+                "seasonPoints" => $_POST["seasonPoints"][$i],
+                "team" => $_POST["team"][$i],
+                "position" => $_POST["position"][$i],
+                "wins" => $_POST["wins"][$i],
+            ];
+            $tokens3 = [
+                "id" => $driver[0]->id,
+                "team" => $_POST["team"][$i],
+                "year" => $_POST["year"][$i]
+
+            ];
+            updateRankingById($tokens2);
+            updateSeason($tokens3);
+        }
+
         updateDriverById($tokens);
         header("Location: index.php");
         exit;
     }
 
 }
-
-
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -126,55 +142,89 @@ if (count($_POST) > 0) {
                 The inputs highlighted in red are invalid
             </div>
         <?php endif; ?>
-        <form action="edit.php?id=<?= $driver->id ?>" method="POST">
+        <form action="edit.php?id=<?= $driver[0]->id ?>" method="POST">
             <div <?= isset($errors["firstname"]) ? "class='invalid'" : "" ?>>
                 <label for="firstname">First name</label>
-                <input type="text" id="firstname" name="firstname" value="<?= $driver->first_name ?>" required>
+                <input type="text" id="firstname" name="firstname" value="<?= $driver[0]->first_name ?>" required>
             </div>
             <div <?= isset($errors["lastname"]) ? "class='invalid'" : "" ?>>
                 <label for="lastname">Last name</label>
-                <input type="text" id="lastname" name="lastname" value="<?= $driver->last_name ?>" required>
+                <input type="text" id="lastname" name="lastname" value="<?= $driver[0]->last_name ?>" required>
             </div>
             <div <?= isset($errors["abbr"]) ? "class='invalid'" : "" ?>>
                 <label for="abbr">Abbreviation</label>
-                <input type="text" id="abbr" name="abbr" value="<?= $driver->abbr ?>" required>
+                <input type="text" id="abbr" name="abbr" value="<?= $driver[0]->abbr ?>" required>
             </div>
             <div <?= isset($errors["number"]) ? "class='invalid'" : "" ?>>
                 <label for="number">Number</label>
-                <input type="number" id="number" name="number" value="<?= $driver->number ?>" required min="1"
+                <input type="number" id="number" name="number" value="<?= $driver[0]->number ?>" required min="1"
                     max="100">
             </div>
             <div <?= isset($errors["country"]) ? "class='invalid'" : "" ?>>
                 <label for="country">Country</label>
-                <input type="text" id="country" name="country" value="<?= $driver->country ?>" required>
+                <input type="text" id="country" name="country" value="<?= $driver[0]->country ?>" required>
             </div>
             <div <?= isset($errors["birthdate"]) ? "class='invalid'" : "" ?>>
                 <label for="birthdate">Birthdate</label>
-                <input type="date" id="birthdate" name="birthdate" value="<?= $driver->birthdate ?>" required>
+                <input type="date" id="birthdate" name="birthdate" value="<?= $driver[0]->birthdate ?>" required>
             </div>
             <div <?= isset($errors["birthplace"]) ? "class='invalid'" : "" ?>>
                 <label for="birthplace">Birthplace</label>
-                <input type="text" id="birthplace" name="birthplace" value="<?= $driver->birthplace ?>" required>
+                <input type="text" id="birthplace" name="birthplace" value="<?= $driver[0]->birthplace ?>" required>
             </div>
             <div <?= isset($errors["gp"]) ? "class='invalid'" : "" ?>>
                 <label for="gp">GP entered </label>
-                <input type="number" id="gp" name="gp" value="<?= $driver->grands_prix_entered ?>" required min="0">
+                <input type="number" id="gp" name="gp" value="<?= $driver[0]->grands_prix_entered ?>" required min="0">
             </div>
             <div <?= isset($errors["titles"]) ? "class='invalid'" : "" ?>>
                 <label for="titles">Titles</label>
-                <input type="number" id="titles" name="titles" value="<?= $driver->world_championships ?>" required
+                <input type="number" id="titles" name="titles" value="<?= $driver[0]->world_championships ?>" required
                     min="0">
             </div>
             <div <?= isset($errors["podiums"]) ? "class='invalid'" : "" ?>>
                 <label for="podiums">Podiums</label>
-                <input type="number" id="podiums" name="podiums" value="<?= $driver->podiums ?>" required min="0">
+                <input type="number" id="podiums" name="podiums" value="<?= $driver[0]->podiums ?>" required min="0">
             </div>
             <div <?= isset($errors["points"]) ? "class='invalid'" : "" ?>>
                 <label for="points">Points</label>
-                <input type="number" id="points" name="points" value="<?= $driver->career_points ?>" required min="0"
+                <input type="number" id="points" name="points" value="<?= $driver[0]->career_points ?>" required min="0"
                     placeholder="0">
             </div>
+            <?php foreach ($driver as $season): ?>
+                <div class="season">
+                    <h2>
+                        <?= $season->year ?>
+                    </h2>
+                    <input type="hidden" name="rankingId[]" value="<?= $season->rankingId ?>">
+                    <input type="hidden" name="year[]" value="<?= $season->year ?>">
+                    <div>
+                        <label for="team_<?= $season->rankingId ?>">Team</label>
+                        <select id="team_<?= $season->rankingId ?>" name="team[]">
+                            <?php foreach ($teams as $team): ?>
+                                <option value="<?= $team->id ?>" <?= $team->name == $season->team ? "selected" : "" ?>>
+                                    <?= $team->name ?>
+                                </option>
+                            <?php endforeach ?>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="position_<?= $season->rankingId ?>">position</label>
+                        <input type="number" id="position_<?= $season->rankingId ?>" name="position[]"
+                            value="<?= $season->position ?>" required min="0" placeholder="0">
+                    </div>
+                    <div>
+                        <label for="points_<?= $season->rankingId ?>">Points</label>
+                        <input type="number" id="points_<?= $season->rankingId ?>" name="seasonPoints[]"
+                            value="<?= $season->points ?>" required min="0" placeholder="0">
+                    </div>
+                    <div>
+                        <label for="wins_<?= $season->rankingId ?>">Wins</label>
+                        <input type="number" id="wins_<?= $season->rankingId ?>" name="wins[]" value="<?= $season->wins ?>"
+                            required min="0" placeholder="0">
+                    </div>
 
+                </div>
+            <?php endforeach ?>
 
             <input type="submit" value="Submit">
             <a href="index.php">Back</a>

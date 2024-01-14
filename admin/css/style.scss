@@ -179,8 +179,32 @@ main {
     div:nth-child(7) {
       grid-column: span 2;
     }
-    div:nth-child(12) {
-      grid-column: 2 / 4;
+    // div:nth-child(12) {
+    //   grid-column: 2 / 4;
+    // }
+    .season {
+      grid-column: 1 /5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 2rem;
+      h2 {
+        font-size: 2.2rem;
+        font-weight: bold;
+        grid-column: 1 / 5;
+        border-bottom: 1px solid lightgray;
+        margin-bottom: 1rem;
+      }
+      div {
+        grid-column: span 1;
+
+        select {
+          font-size: 1.6rem;
+          padding: 0.5rem;
+          border: 1px solid lightgrey;
+          border-radius: 6px;
+          width: 100%;
+        }
+      }
     }
   }
 }
