@@ -97,7 +97,9 @@ function updateDriverById(array $tokens): void
 
 function deleteById($id): void
 {
-  $sql = "DELETE FROM drivers WHERE id = :id;";
+  $sql = "UPDATE drivers
+  SET status = 0
+    WHERE id = :id;";
 
   $stmt = connectToDB()->prepare($sql);
   $stmt->execute(["id" => $id]);
