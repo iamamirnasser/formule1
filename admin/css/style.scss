@@ -134,16 +134,9 @@ main {
     margin: auto;
     padding: 0 1rem;
 
-     textarea {
-
-      grid-column: 3fr;
-    }
-
     #textarea {
       grid-column: 1 / 5;
-
     }
-
     div {
       display: grid;
       input {
