@@ -123,6 +123,7 @@ main {
     font-size: 1.8rem;
     font-weight: bold;
   }
+
   form {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -132,6 +133,17 @@ main {
     max-width: 800px;
     margin: auto;
     padding: 0 1rem;
+
+     textarea {
+
+      grid-column: 3fr;
+    }
+
+    #textarea {
+      grid-column: 1 / 5;
+
+    }
+
     div {
       display: grid;
       input {

@@ -69,6 +69,11 @@ if (count($_POST) > 0) {
         $errors["points"] = true;
     }
 
+    // text area
+    if (!isset($_POST["biography"]) ||  strlen(trim($_POST["biography"])) > 1500 || strlen(trim($_POST["biography"])) < 10) {
+        $errors["biography"] = true;
+    }
+
     if (count($errors) == 0) {
         $tokens = [
             "id" => $driver[0]->id,
@@ -83,6 +88,7 @@ if (count($_POST) > 0) {
             "world_championships" => $_POST["titles"],
             "podiums" => $_POST["podiums"],
             "career_points" => $_POST["points"],
+            "biography" => $_POST["biography"]
         ];
         for ($i = 0; $i < count($_POST["rankingId"]); $i++) {
             $tokens2 = [
@@ -202,6 +208,14 @@ if (count($_POST) > 0) {
                     value="<?= isset($_POST["points"]) ? $_POST["points"] : $driver[0]->career_points ?>" required
                     min="0" placeholder="0">
             </div>
+
+            <div id="textarea" <?= isset($errors["biography"]) ? "class='invalid'" : "" ?>>
+                <label for="biography">Biography</label>
+                <textarea id="biography" name="biography" rows="10"
+                    value="<?= isset($_POST["biography"]) ? $_POST["biography"] : $driver[0]->biography?>" required
+                    min="0" placeholder="max 1500 characters"><?= $driver[0]->biography?></textarea>
+            </div>
+
             <?php foreach ($driver as $season): ?>
                 <div class="season">
                     <h2>
@@ -237,6 +251,8 @@ if (count($_POST) > 0) {
 
                 </div>
             <?php endforeach ?>
+
+      
 
             <input type="submit" value="Submit">
             <a href="index.php">Back</a>

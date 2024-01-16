@@ -49,7 +49,7 @@ function getDrivers(): array
 
 function getDriverById(int $id): array|bool
 {
-  $sql = "SELECT drivers.id,first_name,last_name, abbr, number, nationality, country, birthdate, birthplace, grands_prix_entered, drivers.world_championships, podiums, career_points,
+  $sql = "SELECT drivers.id, biography,first_name,last_name, abbr, number, nationality, country, birthdate, birthplace, grands_prix_entered, drivers.world_championships, podiums, career_points,
   teams.short_name AS team, rankings.season as year, rankings.position, rankings.points, rankings.wins, rankings.id as rankingId
       FROM drivers
       INNER JOIN rankings on drivers.id = rankings.driver_id
@@ -88,7 +88,8 @@ function updateDriverById(array $tokens): void
   grands_prix_entered = :grands_prix_entered,
   world_championships = :world_championships,
   podiums = :podiums,
-  career_points = :career_points
+  career_points = :career_points,
+  biography = :biography
   WHERE id = :id";
 
   $stmt = connectToDB()->prepare($sql);
