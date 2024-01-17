@@ -148,7 +148,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     </main>
     <footer>
         <a href="index.php">
-            <img src="/images/f1-logos_black.png" alt="f1 logo">
+            <img src="./images/f1-logos_black.png" alt="f1 logo">
         </a>
         <p>©
             <?= date('Y') ?> Formula One World Championship Limited

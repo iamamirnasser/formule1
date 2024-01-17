@@ -68,7 +68,7 @@ header {
 
 // MAIN LOGIN //
 .loginSection {
-  padding-top: 10rem;
+  margin-top: 10rem;
 }
 
 footer {
@@ -332,8 +332,7 @@ div.login {
   form {
     display: grid;
     grid-template-columns: 1fr;
-    // label {
-    // }
+
     input {
       margin-bottom: 1rem;
       padding: 0.5rem;

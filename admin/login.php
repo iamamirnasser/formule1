@@ -45,7 +45,6 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
                 <?php endif; ?>
 
                 <form method="post" action="login.php">
-
                     <label for="username" class="form-label">Username</label>
                     <input type="text" class="form-control" id="username" name="username" value="<?= @$_POST['username']; ?>">
 
