@@ -49,6 +49,9 @@ $drivers = getdrivers($season, $sort);
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Formule 1" />
+    <meta property="og:url" content="https://formule1.s12.syntradeveloper.be/" />
+    <meta property="og:image" content="https://formule1.s12.syntradeveloper.be/images/formule1.jpg" />
     <title>Formule 1 Drivers</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <?php include("includes/cs.inc.php"); ?>
