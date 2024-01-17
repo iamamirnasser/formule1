@@ -7,9 +7,7 @@ if (isset($_SESSION['uid']) && $_SESSION['username']) {
     header("Location: index.php");
     exit;
 }
-
 $error = false;
-
 if (isset($_POST['username']) && isset($_POST['password'])) {
     $user = isValidLogin($_POST['username'], $_POST['password']);
     if ($user) {
@@ -21,7 +19,6 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
         $error = true;
     }
 }
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -33,31 +30,32 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
     <title>Admin login</title>
     <?php include("includes/cs.inc.php"); ?>
 </head>
+    <body class="">
+        <header>
+            <a class="logo" href="../index.php">formule 1</a>
+        </header>
+        <div class="loginSection">
+            <div class="login">
+                <h1>Admin login</h1>
 
-<body>
+                <?php if ($error): ?>
+                    <div class="alert" role="alert">
+                        Incorrect login.
+                    </div>
+                <?php endif; ?>
 
-    <div class="login">
-        <h1>Admin login</h1>
+                <form method="post" action="login.php">
 
-        <?php if ($error): ?>
-            <div class="alert" role="alert">
-                Incorrect login.
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" value="<?= @$_POST['username']; ?>">
+
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" value="">
+
+                    <button type="submit" class="button primary">Login</button>
+                    <a href="../index.php" class="button">Back</a>
+                </form>
             </div>
-        <?php endif; ?>
-
-        <form method="post" action="login.php">
-
-            <label for="username" class="form-label">Username</label>
-            <input type="text" class="form-control" id="username" name="username" value="<?= @$_POST['username']; ?>">
-
-
-            <label for="password" class="form-label">Password</label>
-            <input type="password" class="form-control" id="password" name="password" value="">
-
-            <button type="submit" class="button primary">Login</button>
-            <a href="../index.php" class="button">Back</a>
-        </form>
-    </div>
-</body>
-
+        </div>
+    </body>
 </html>

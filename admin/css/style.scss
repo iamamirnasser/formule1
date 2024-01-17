@@ -65,6 +65,35 @@ header {
     }
   }
 }
+
+// MAIN LOGIN //
+.loginSection {
+  padding-top: 10rem;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem;
+  background-color: black;
+  height: 9rem;
+  width: 100%;
+  margin-top: 3rem;
+}
+
+footer img {
+  width: 8rem;
+  height: auto;
+}
+
+footer p {
+  color: rgb(116, 116, 116);
+  font-size: 1.4rem;
+}
+
+///// MEDIA QUERY /////
+
 @media (max-width: 500px) {
   header > .userinfo > p {
     display: none;
