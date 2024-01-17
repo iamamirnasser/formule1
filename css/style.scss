@@ -308,7 +308,7 @@ main {
       margin-bottom: 1rem;
     }
     p {
-      font-family: 'Titillium Web', sans-serif;
+      font-family: "Titillium Web", sans-serif;
       font-size: 2rem;
       line-height: 2.8rem;
       color: rgb(40, 40, 40);
@@ -462,6 +462,39 @@ footer p {
     }
   }
 }
+@media (max-width: 550px) {
+  .detail__container {
+    &--image {
+      grid-column: 1/3;
+    }
+
+    &--info {
+      padding: 3rem 2rem;
+
+      span {
+        font-size: 1.7rem;
+      }
+    }
+    &--biography {
+      margin: 0;
+      border: none;
+      padding: 0.3rem;
+
+      p {
+        font-size: 1.4rem;
+      }
+    }
+    div.seasons {
+      table {
+        td,
+        th {
+          padding: 0.5rem 0.5rem;
+          font-size: 1.2rem;
+        }
+      }
+    }
+  }
+}
 
 @media (max-width: 450px) {
   main {
@@ -537,38 +570,6 @@ footer p {
       }
       ul.mobile {
         display: block;
-      }
-    }
-  }
-
-  .detail__container {
-    &--image {
-      grid-column: 1/3;
-    }
-
-    &--info {
-      padding: 3rem 2rem;
-
-      span {
-        font-size: 1.7rem;
-      }
-    }
-    &--biography {
-      margin: 0;
-      border: none;
-      padding: 0.3rem;
-
-      p {
-        font-size: 1.2rem;
-      }
-    }
-    div.seasons {
-      table {
-        td,
-        th {
-          padding: 0.5rem 0.5rem;
-          font-size: 1.2rem;
-        }
       }
     }
   }

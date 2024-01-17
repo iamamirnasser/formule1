@@ -139,7 +139,8 @@ main {
     }
     div {
       display: grid;
-      input {
+      input,
+      textarea {
         font-size: 1.6rem;
         padding: 0.5rem;
         border: 1px solid lightgrey;
@@ -147,6 +148,9 @@ main {
         width: 100%;
         color: black;
         background-color: white;
+      }
+      textarea {
+        font-family: Arial, Helvetica, sans-serif;
       }
     }
     .invalid {
@@ -250,6 +254,9 @@ main {
     grid-template-columns: 1fr 1fr;
     input[type="submit"] {
       grid-column: 1;
+    }
+    #textarea {
+      grid-column: 1 / 3;
     }
     .season {
       grid-column: 1 /3;
